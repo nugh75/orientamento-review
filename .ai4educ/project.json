@@ -1,0 +1,10 @@
+{
+  "presetId": "fullstack",
+  "presetLabel": "Web full stack",
+  "template": "fullstack",
+  "skills": [
+    "frontend-design",
+    "scrittura"
+  ],
+  "createdAt": "2026-07-19T12:01:30.145Z"
+}
