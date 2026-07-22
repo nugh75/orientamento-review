@@ -1,0 +1,8 @@
+services:
+  orientamento-sw:
+    build: .
+    container_name: orientamento-sw
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8130:80"
+    restart: unless-stopped
