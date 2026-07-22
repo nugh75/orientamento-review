@@ -1,0 +1,8 @@
+services:
+  orientamento-osservatorio:
+    container_name: orientamento-osservatorio
+    build: .
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8131:80"
+    restart: unless-stopped

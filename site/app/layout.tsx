@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   description:
     "Rapid evidence map delle pubblicazioni sull’orientamento prima e dopo il D.M. 328/2022.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
   },
   other: {
     "codex-preview": "development",

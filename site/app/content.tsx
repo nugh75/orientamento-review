@@ -55,7 +55,8 @@ export const content: Record<Version, VersionContent> = {
     annual: [6, 11, 6, 12, 7, 17, 20, 21, 5], // 105 items (Corpus Integrato)
     chartMax: 21,
     navLinks: [
-      { href: "#guida-numeri", label: "I 3 Aree" },
+      { href: "#guida-numeri", label: "Le 4 Aree" },
+      { href: "#revisione-tematica", label: "Revisione tematica" },
       { href: "#metodologia", label: "Metodologia" },
       { href: "#costrutti", label: "Costrutti" },
       { href: "#produzione", label: "Produzione" },
@@ -63,13 +64,13 @@ export const content: Record<Version, VersionContent> = {
       { href: "#bibliografia", label: "Bibliografia" },
     ],
     reportHref: "/Rapporto_Master_Unificato_Orientamento.pdf",
-    reportLabel: "Rapporto Master v2.3",
+    reportLabel: "Rapporto Master",
     heroTitle: "Le pubblicazioni sull'orientamento e le evidenze di efficacia (2018–2026)",
     heroLead:
-      "Sintesi integrata dell'intero corpus di 105 contributi: (1) Ricerca Internazionale (46 studi controllati/RCT), (2) Ricerca Italiana (24 studi primari) e (3) Mappa della Produzione Editoriale e Normativa Italiana (71 pub).",
+      "Sintesi integrata dell'intero corpus di 105 contributi: (1) Ricerca Internazionale (46 studi controllati/RCT), (2) Ricerca Italiana (24 studi primari), (3) Mappa della Produzione Editoriale e Normativa Italiana (71 pub) e (4) Revisione Tematica su competenze, IA e sostenibilità (878 contributi mappati).",
     heroCtaHref: "#guida-numeri",
-    mapLabels: ["area 1", "area 2", "area 3"],
-    corpusStatus: "v2.3 integrato (105 pub)",
+    mapLabels: ["studio 1", "studio 2", "studio 3"],
+    corpusStatus: "integrato (105 pub)",
     productionLabel: "Corpus Integrato Italiano (105 Contributi)",
     productionTitle: "Produzione scientifica ed empirica italiana in forte crescita (+130,2%)",
     productionLead:
@@ -103,13 +104,13 @@ export const content: Record<Version, VersionContent> = {
       { type: "Area 3: Mappa della Produzione Editoriale e Normativa", detail: "71 pubblicazioni incluse (su 146 esaminate) + 12 fonti grigie istituzionali. Banche dati: Crossref, OpenAlex, OPAC SBN, IRIS/DSpace (2018–2025)." },
       { type: "Corpus Integrato dell'Osservatorio", detail: "105 pubblicazioni accademiche totali (71 rapid map + 34 della review) + 12 fonti grigie + 94 DOI verificati (93 validi, 1 segnalato)." },
     ],
-    sourcesHeadingSuffix: "v2.3 Integrato",
+    sourcesHeadingSuffix: "Integrato",
     registerCorpusCount: "105",
     registerCorpusDetail: "71 dalla mappa rapid evidence + 34 dalla revisione sistematica integrata.",
-    bibCountLabel: "105 pubblicazioni",
+    bibCountLabel: "138 riferimenti",
     bibDescription:
-      "Comprende le 71 pubblicazioni della rapid evidence map e le 34 pubblicazioni e riferimenti dalle due revisioni sistematiche PRISMA 2020.",
-    footerDetail: "105 pubblicazioni integrate · 3 aree",
+      "Comprende le 71 pubblicazioni della rapid evidence map, le 34 pubblicazioni e riferimenti dalle due revisioni sistematiche PRISMA 2020 e le 33 fonti del nucleo narrativo della revisione sistematica tematica (competenze, transizioni, IA e sostenibilità).",
+    footerDetail: "105 pubblicazioni integrate + 878 mappate · 4 aree",
   },
   "2.2": {
     years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],

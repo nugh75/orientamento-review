@@ -1,0 +1,10 @@
+server {
+  listen 80;
+  server_name orientamento-sw.ai4educ.org;
+  root /var/www/orientamento-sw.ai4educ.org;
+  index index.html;
+  charset utf-8;
+  location / { try_files $uri $uri/ $uri.html =404; }
+  location ~* \.(css|js|svg|csv|json|pdf)$ { expires 7d; add_header Cache-Control "public"; }
+  error_page 404 /404.html;
+}

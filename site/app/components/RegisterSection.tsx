@@ -35,32 +35,46 @@ export function RegisterSection({ version }: Props) {
       </div>
       <div className="download-grid">
         <a className="report-download" href="/Rapporto_Master_Unificato_Orientamento.pdf" download>
-          <span>PDF · RAPPORTO MASTER UNIFICATO</span>
-          <h3>Rapporto Master Unificato — Le Aree della Ricerca sull'Orientamento</h3>
-          <p>Sintesi esecutiva integrata con in appendice i tre rapporti integrali: Review sistematica integrata (App. A), Ricerca Italiana (App. B) e Mappa Editoriale e Normativa (App. C).</p>
-          <span className="file-meta">119 pagine · 1,0 MB</span>
+          <span>PDF · RAPPORTO MASTER · STUDI 1–3</span>
+          <h3>Rapporto Master Unificato — I 3 Studi della Ricerca sull'Orientamento</h3>
+          <p>Sintesi esecutiva dei tre studi con i rapporti integrali in appendice: Review sistematica integrata (App. A), Studio 2 · Ricerca Italiana (App. B) e Studio 3 · Mappa Editoriale e Normativa (App. C).</p>
+          <span className="file-meta">114 pagine · 554 KB</span>
           <span className="download-cta">Scarica il Rapporto Master PDF ↓</span>
         </a>
         <a href="/review_sistematica_completa.pdf" download>
-          <span>PDF · REVIEW INTEGRATA</span>
+          <span>PDF · SINTESI STUDI 1–3</span>
           <h3>Review Sistematica Integrata — Evidenza Internazionale e Contesto Italiano</h3>
           <p>Sintesi di due revisioni sistematiche PRISMA 2020: evidenza internazionale 2000–2026 (46 studi primari controllati/RCT su Life Design e Career Construction) e contesto italiano, con verifica bibliografica di 94 DOI.</p>
-          <span className="file-meta">17 pagine · 560 KB</span>
+          <span className="file-meta">15 pagine · 96 KB</span>
           <span className="download-cta">Scarica la Review integrata ↓</span>
         </a>
+        <a href="/Rapporto_Ricerca_Internazionale.pdf" download>
+          <span>PDF · STUDIO 1 · RICERCA INTERNAZIONALE</span>
+          <h3>Studio 1 — Ricerca Internazionale: che cosa funziona</h3>
+          <p>Revisione sistematica PRISMA 2020 dell'evidenza internazionale 2000–2026: 46 studi primari (4 RCT, 38 controllati) sull'efficacia degli interventi di Life Design e Career Construction (OpenAlex ed ERIC).</p>
+          <span className="file-meta">8 pagine · 58 KB</span>
+          <span className="download-cta">Scarica il PDF Ricerca Internazionale ↓</span>
+        </a>
         <a href="/Rapporto_Ricerca_Italiana.pdf" download>
-          <span>PDF · RICERCA ITALIANA</span>
-          <h3>Rapporto — Ricerca Italiana</h3>
+          <span>PDF · STUDIO 2 · RICERCA ITALIANA</span>
+          <h3>Studio 2 — Ricerca Empirica Italiana: lo stato della ricerca sul campo</h3>
           <p>Analisi metodologica dettagliata dei 24 studi primari condotti nelle scuole ed università italiane tra il 2020 ed il 2026 (OpenAlex e Semantic Scholar REVISED).</p>
           <span className="file-meta">83 pagine · 344 KB</span>
           <span className="download-cta">Scarica il PDF Ricerca Italiana ↓</span>
         </a>
         <a href="/Rapporto_Mappa_Editoriale.pdf" download>
-          <span>PDF · MAPPA EDITORIALE</span>
-          <h3>Rapporto — Mappa della Produzione Editoriale e Normativa Italiana</h3>
+          <span>PDF · STUDIO 3 · MAPPA EDITORIALE</span>
+          <h3>Studio 3 — Mappa Editoriale e Normativa: la risposta della letteratura alla riforma</h3>
           <p>Analisi bibliometrica ed editoriale sulla reattività della pubblicistica italiana prima e dopo il D.M. 328/2022 (71 pubblicazioni + 12 fonti grigie, audit 94 DOI).</p>
-          <span className="file-meta">15 pagine · 77 KB</span>
+          <span className="file-meta">12 pagine · 77 KB</span>
           <span className="download-cta">Scarica il PDF Mappa Editoriale ↓</span>
+        </a>
+        <a href="/Revisione_Sistematica_Orientamento.pdf" download>
+          <span>PDF · AREA 4 · REVISIONE TEMATICA</span>
+          <h3>Area 4 — Revisione Sistematica Tematica: Competenze, Transizioni, IA e Sostenibilità</h3>
+          <p>Revisione sistematica della letteratura con mappatura delle evidenze e sintesi narrativa: 878 contributi mappati su OpenAlex, Semantic Scholar, Crossref e CORE, con un nucleo di sintesi verificato di 36 fonti e 57 query documentate.</p>
+          <span className="file-meta">24 pagine · 126 KB</span>
+          <span className="download-cta">Scarica la Revisione Tematica ↓</span>
         </a>
         <a href="/Rapporto_Mappa_Editoriale_Storico.pdf" download>
           <span>PDF · STORICO</span>

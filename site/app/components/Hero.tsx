@@ -9,11 +9,11 @@ export function Hero({ version }: Props) {
   return (
     <section className="hero" id="inizio">
       <div className="hero-copy">
-        <p className="eyebrow">OSSERVATORIO LINEE GUIDA PER L'ORIENTAMENTO · VERSIONE {version}</p>
+        <p className="eyebrow">OSSERVATORIO LINEE GUIDA PER L'ORIENTAMENTO</p>
         <h1>{c.heroTitle}</h1>
         <span className="gold-rule" aria-hidden="true" />
         <p className="hero-lead">{c.heroLead}</p>
-        <a className="btn-primary" href={c.heroCtaHref}><span aria-hidden="true">→</span> Esplora i dati v{version}</a>
+        <a className="btn-primary" href={c.heroCtaHref}><span aria-hidden="true">→</span> Esplora i dati</a>
       </div>
       <div className="research-map" aria-label="Rappresentazione del percorso tra fonti, analisi e orientamento">
         <div className="arc arc-one" /><div className="arc arc-two" /><div className="arc arc-three" />
@@ -34,10 +34,11 @@ export function Hero({ version }: Props) {
             <div key={year} className={`year ${year === 2022 ? "turn" : ""}`}>
               <span>{year}</span>
               <span className="year-dot" />
+              {year === 2022 && <span className="dm-label">D.M. 328/2022</span>}
             </div>
           ))}
         </div>
-        <div className="period-row"><span>Pre 2018–2022</span><strong>D.M. 328/2022</strong><span>Post 2023–2026</span></div>
+        <div className="period-row"><span>Pre 2018–2022</span><span>Post 2023–2026</span></div>
         <p className="corpus-status complete"><span className="status-dot" /> Corpus {c.corpusStatus} aggiornato al 21 luglio 2026</p>
       </div>
     </section>

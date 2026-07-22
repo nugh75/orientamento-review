@@ -82,7 +82,7 @@ export function BibliographySections({ version }: Props) {
               <span>{item.year}</span>
               <div>
                 <h3>{item.title}{item.doiWarning ? ' ⚠' : ''}</h3>
-                <p>{item.authors ? `${item.authors} · ` : ""}{item.type}{item.publisher ? ` · ${item.publisher}` : ""}{item.doi ? ` · DOI ${item.doi}` : ""}{item.reviewCategory === 'italian-study' ? ' · Studio italiano (review)' : item.reviewCategory === 'new-reference' ? ' · Nuovo riferimento' : ""}</p>
+                <p>{item.authors ? `${item.authors} · ` : ""}{item.type}{item.publisher ? ` · ${item.publisher}` : ""}{item.doi ? ` · DOI ${item.doi}` : ""}{item.reviewCategory === 'italian-study' ? ' · Studio italiano (review)' : item.reviewCategory === 'new-reference' ? ' · Nuovo riferimento' : item.reviewCategory === 'thematic-review' ? ' · Revisione tematica' : ""}</p>
                 {item.doiWarning ? <small className="doi-warning-text">{item.doiWarning}</small> : null}
               </div>
               <span className="pub-arrow" aria-hidden="true">{item.url ? '↗' : ''}</span>

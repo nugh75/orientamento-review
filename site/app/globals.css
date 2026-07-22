@@ -317,7 +317,7 @@ main { overflow: hidden; }
 }
 .period-row {
   display: grid;
-  grid-template-columns: 58% auto 1fr;
+  grid-template-columns: 58% 1fr;
   align-items: start;
   margin-top: 24px;
   text-align: center;
@@ -326,14 +326,28 @@ main { overflow: hidden; }
   color: var(--navy);
 }
 .period-row span { border-top: 2px solid #4e82a3; padding-top: 12px; margin: 0 14px; }
-.period-row strong {
-  font-size: 11px;
-  color: var(--gold-dark);
-  margin-top: -46px;
-  background: var(--ivory);
-  padding: 4px 8px;
-  border-radius: 4px;
-  box-shadow: 0 1px 4px rgba(16, 42, 67, 0.06);
+.year.turn { position: relative; }
+.year.turn .dm-label {
+  position: absolute;
+  top: calc(100% + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 800 19px/1.2 var(--font-serif), Georgia, serif;
+  color: var(--navy);
+  white-space: nowrap;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 4px;
+  z-index: 3;
+}
+.year.turn .dm-label::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 54px;
+  background: var(--gold);
 }
 .corpus-status {
   text-align: right;
@@ -434,6 +448,7 @@ main { overflow: hidden; }
 
 /* --- 3 PILLARS COMPARISON GRID --- */
 .comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+.comparison-grid--four { grid-template-columns: repeat(2, 1fr); }
 .comparison-grid article {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -451,6 +466,7 @@ main { overflow: hidden; }
 .comparison-grid article.pillar-1 { border-top: 4px solid var(--gold); }
 .comparison-grid article.pillar-2 { border-top: 4px solid var(--slate); }
 .comparison-grid article.pillar-3 { border-top: 4px solid var(--navy); }
+.comparison-grid article.pillar-4 { border-top: 4px solid #2e6e4e; }
 
 .comparison-grid span {
   font-size: 11px;
@@ -465,6 +481,8 @@ main { overflow: hidden; }
 .comparison-grid article.pillar-1 span { background: rgba(214, 162, 31, 0.12); color: var(--gold-dark); }
 .comparison-grid article.pillar-2 span { background: rgba(86, 130, 160, 0.12); color: #3a627e; }
 .comparison-grid article.pillar-3 span { background: rgba(16, 42, 67, 0.10); color: var(--navy); }
+.comparison-grid article.pillar-4 span { background: rgba(46, 110, 78, 0.12); color: #2e6e4e; }
+.result-cards--three { grid-template-columns: repeat(3, 1fr); }
 
 .comparison-grid h3 { font: 600 20px/1.25 var(--font-serif), Georgia, serif; color: var(--navy); margin: 8px 0 8px; }
 .comparison-grid p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
@@ -1283,6 +1301,144 @@ footer a { margin-left: auto; color: var(--gold-light); }
 
 /* --- LAYOUT UTILITIES (ex stili inline) --- */
 .data-card--spaced { margin-top: 28px; }
+
+/* Matrice evidenze collassabile (Area 4 · revisione tematica) */
+.evidence-matrix > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.evidence-matrix > summary::-webkit-details-marker { display: none; }
+.evidence-matrix > summary strong { font: 600 15px var(--font-serif), Georgia, serif; color: var(--navy); }
+.evidence-matrix > summary::after { content: "▾"; margin-left: auto; color: var(--gold-dark); font-size: 14px; }
+.evidence-matrix[open] > summary::after { content: "▴"; }
+.evidence-matrix[open] > summary { margin-bottom: 16px; }
 .comparison-grid--spaced { margin-top: 24px; margin-bottom: 28px; }
 .theme-list--single { grid-template-columns: 1fr; }
 .lead-text--spaced { margin-bottom: 24px; }
+
+/* ============================================================
+   V2.2 LOOK RESTORATION — riporta la grafica del sito originale
+   (tipografia serif grande, topbar alta, card piatte, spaziature
+   ampie) mantenendo i componenti v2.3. Fonte: zip sito v2.2.
+   ============================================================ */
+
+/* Topbar */
+.topbar { min-height: 96px; padding: 0 3.5vw; gap: 32px; }
+.brand { font: 600 clamp(22px, 2vw, 34px)/1.05 var(--font-serif), Georgia, serif; }
+.topbar nav { gap: 42px; }
+.topbar nav a { font-size: 15px; padding: 12px 0; }
+.topbar nav a:after { bottom: 4px; }
+.protocol-link { border-radius: 9px; padding: 15px 20px; font-size: 14px; color: #f4c74b; }
+.protocol-link span { margin-right: 8px; }
+
+/* Hero */
+.hero { min-height: calc(100vh - 96px); padding: 60px 5.3vw 28px; grid-template-columns: 48% 52%; }
+.hero-copy { padding-bottom: 70px; }
+.eyebrow { letter-spacing: .13em; font-size: 12px; color: #487895; margin: 0 0 20px; }
+.hero h1 { font: 600 clamp(46px, 5.15vw, 78px)/.99 var(--font-serif), Georgia, serif; letter-spacing: -.035em; max-width: 790px; }
+.gold-rule { width: 72px; margin: 24px 0 19px; }
+.hero-lead { font-size: clamp(18px, 1.6vw, 25px); line-height: 1.45; margin: 0 0 30px; }
+.btn-primary { gap: 18px; border-radius: 8px; padding: 17px 25px; box-shadow: 0 8px 18px #102a4324; }
+.btn-primary span { font-size: 25px; }
+
+/* Mappa decorativa */
+.research-map { width: 53%; }
+.compass { width: 175px; height: 175px; box-shadow: inset 0 0 0 27px #fff3; }
+.compass .needle { left: 76px; top: 18px; border-left-width: 11px; border-right-width: 11px; border-bottom-width: 72px; transform-origin: 50% 69px; }
+.compass .compass-hub { left: 71px; top: 71px; width: 30px; height: 30px; border-width: 7px; }
+.route-a { width: 440px; height: 150px; left: 50px; }
+.route-b { width: 350px; height: 130px; left: 150px; }
+.node { width: 14px; height: 14px; border-width: 3px; }
+.map-label { letter-spacing: .12em; color: #3f7190; }
+
+/* Timeline */
+.year { font-size: 19px; }
+.year .year-dot { width: 18px; height: 18px; margin: 20px auto 0; }
+.year.turn .year-dot { width: 28px; height: 28px; border-width: 6px; outline-width: 3px; margin-top: 15px; }
+.year-row:before { top: 48px; height: 3px; }
+.period-row { margin-top: 27px; font-size: 15px; }
+.period-row span { padding-top: 15px; margin: 0 18px; }
+.corpus-status { font-size: 14px; margin: 24px 1% 0; }
+.corpus-status .status-dot { width: 12px; height: 12px; margin-right: 8px; }
+
+/* Sezioni e titoli */
+.section { padding: 110px max(5.3vw, 24px); }
+.section-label { align-self: flex-start; width: max-content; max-width: 100%; }
+.section h2 { font: 600 clamp(38px, 4.2vw, 64px)/1.02 var(--font-serif), Georgia, serif; letter-spacing: -.025em; margin: 0 0 26px; }
+.section p { line-height: 1.75; }
+.section-heading { border-top: 0; padding-top: 0; margin-bottom: 52px; }
+.section-heading > p:last-child { font-size: 18px; color: var(--ink); }
+.section-heading.compact { margin-bottom: 40px; }
+.lead-text { font-size: 26px; }
+
+/* Card piatte stile v2.2 */
+.result-cards article { border: 0; border-top: 4px solid var(--gold); border-radius: 0; padding: 26px 24px; box-shadow: none; }
+.result-cards article:hover { transform: none; box-shadow: none; }
+.result-cards strong { font-size: 42px; }
+.chart-card { border-radius: 0; border: 0; padding: 34px 38px; box-shadow: 0 10px 30px #193d5510; }
+.chart-title h3 { font-size: 27px; }
+.bar-chart { height: 300px; gap: 18px; padding: 30px 10px 0; }
+.bar-item .bar-fill { width: 62%; border-radius: 4px 4px 0 0; }
+.comparison-grid article { border-radius: 0; padding: 25px; box-shadow: none; }
+.comparison-grid article:hover { transform: none; box-shadow: none; }
+.comparison-grid h3 { font-size: 25px; }
+.corpus-grid article { border: 0; border-top: 5px solid var(--navy); border-radius: 0; padding: 34px; box-shadow: 0 8px 30px #31567212; }
+.corpus-grid article:hover { transform: none; }
+.corpus-grid article:last-child { border-top-color: var(--gold); }
+.corpus-grid article > span { background: transparent; padding: 0; border-radius: 0; color: #5181a0; letter-spacing: .12em; font-size: 12px; }
+.corpus-grid h3 { font-size: 25px; margin: 14px 0 10px; }
+.qual-lead article { border: 0; border-top: 5px solid var(--gold); border-radius: 0; padding: 34px; box-shadow: none; }
+.qual-lead h3 { font-size: 29px; line-height: 1.15; margin: 13px 0; }
+.theme-list article { border-radius: 0; box-shadow: none; padding: 20px 22px; }
+.theme-list h3 { font-size: 17px; }
+.theme-list .theme-bar { height: 7px; background: #e2edf2; border-radius: 10px; }
+.theme-list .theme-bar-fill { border-radius: 10px; }
+.source-list article { border-radius: 0; box-shadow: none; }
+.source-list article:hover { transform: none; }
+.publication-list h3 { font-size: 19px; }
+.publication-list .pub-arrow { font-size: 20px; color: var(--gold); }
+.method-findings > div { border-radius: 0; box-shadow: none; }
+.method-findings h3 { font-size: 25px; }
+.qual-conclusion p { font-size: 23px; }
+.tension-grid > article { grid-template-columns: 50px 300px 1fr; column-gap: 18px; padding: 23px 5px; }
+.tension-grid h3 { font-size: 22px; }
+
+/* Registro e download */
+.register-summary article { border: 1px solid #54758c; border-radius: 0; padding: 26px; box-shadow: none; }
+.register-summary strong { font-size: 42px; }
+.register-summary h3 { font-size: 21px; margin: 7px 0; }
+.research-register .download-grid { grid-template-columns: repeat(2, 1fr); }
+.download-grid > a { border: 0; border-radius: 0; padding: 28px; min-height: 250px; box-shadow: none; }
+.download-grid > a:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #06172455; }
+.download-grid span { letter-spacing: .12em; color: #5682a0; }
+.download-grid h3 { font-size: 25px; line-height: 1.15; margin: 16px 0 7px; }
+.download-grid .download-cta { color: #956f0f; padding-top: 22px; }
+.download-grid .file-meta { letter-spacing: 0; color: var(--muted); }
+.download-grid > a.report-download { background: #fff8df; border: 0; border-top: 5px solid var(--gold); box-shadow: none; }
+
+/* Bibliografia completa */
+.bib-tools { padding: 22px; }
+.bib-tools input, .bib-tools select { padding: 13px; border-radius: 4px; }
+.bib-tools p strong { font-size: 25px; }
+.complete-publication-list h3, .grey-bibliography h3 { font-size: 18px; }
+
+/* Footer */
+footer { padding: 34px 5.3vw; font-size: 13px; }
+
+@media (max-width: 1050px) {
+  .research-register .download-grid { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .topbar { min-height: 82px; padding: 18px 22px; }
+  .brand { font-size: 21px; white-space: normal; }
+  .hero { min-height: auto; padding: 64px 22px 30px; }
+  .hero h1 { font-size: 46px; }
+  .section { padding: 78px 22px; }
+  .section h2 { font-size: 42px; }
+  .download-grid > a { min-height: 0; }
+}

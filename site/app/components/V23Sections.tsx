@@ -6,12 +6,12 @@ export function V23Sections() {
     <>
       <section className="results section" id="guida-numeri">
         <div className="section-heading compact">
-          <p className="eyebrow">Guida ai dati dell'Osservatorio (Corpus Integrato 105 Contributi)</p>
-          <h2>I 3 Aree di Ricerca dell'Osservatorio</h2>
-          <p>Per la massima trasparenza, i dati quantitativi del sito sono strutturati nei tre aree di ricerca nell'ordine logico di indagine:</p>
+          <p className="eyebrow">Guida ai dati dell'Osservatorio (Corpus Integrato 105 Contributi + 878 Mappati)</p>
+          <h2>Le 4 Aree di Ricerca dell'Osservatorio</h2>
+          <p>Per la massima trasparenza, i dati quantitativi del sito sono strutturati nelle quattro aree di ricerca nell'ordine logico di indagine:</p>
         </div>
 
-        <div className="comparison-grid">
+        <div className="comparison-grid comparison-grid--four">
           <article className="pillar-1">
             <span>AREA 1 · RICERCA INTERNAZIONALE</span>
             <h3>Ricerca Internazionale</h3>
@@ -31,6 +31,13 @@ export function V23Sections() {
             <h3>Mappa della Produzione Editoriale e Normativa Italiana</h3>
             <p><strong>Cosa misura:</strong> Volume, trend e reattività della saggistica ed editoria pedagogica italiana pre/post D.M. 328/2022 (2018–2025).<br/>
             <strong>Numeri chiave:</strong> 71 pubblicazioni incluse (su 146 record esaminati), 12 fonti grigie, media annua da 6,8 a 12,3 (+81,4%). Solo 6 pub (16,2%) citano esplicitamente il decreto nei metadati.</p>
+          </article>
+
+          <article className="pillar-4">
+            <span>AREA 4 · REVISIONE TEMATICA</span>
+            <h3>Competenze, Transizioni, IA e Sostenibilità</h3>
+            <p><strong>Cosa misura:</strong> Le evidenze su competenze di carriera, autoregolazione, intelligenza artificiale e green guidance tramite mappatura sistematica e sintesi narrativa (2026).<br/>
+            <strong>Numeri chiave:</strong> 878 contributi mappati (758 con DOI, 86,3%) su OpenAlex, Semantic Scholar, Crossref e CORE; 1.183 esclusioni registrate; nucleo di sintesi verificato di 36 fonti; 6 profili tematici e 57 query documentate.</p>
           </article>
         </div>
 
