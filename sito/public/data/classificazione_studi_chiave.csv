@@ -1,0 +1,30 @@
+﻿Studio,Anno,Disegno corretto,Ruolo evidenziario,Tema,Cautela interpretativa
+Pietrzyk et al.,2025,Randomized controlled trial,Direct causal evidence,Equity; university enrollment,Specific intensive counseling intervention; do not generalize to all guidance
+Agasisti et al.,2025,Observational cross-national analysis with propensity-score matching,Associational evidence,Equity; participation and educational outcomes,Residual confounding; not equivalent to RCT
+"Barone, Argentin & Barbieri",2017,Observational administrative-data study,Context/diagnostic evidence,Social origins; guidance recommendation; school track,Does not estimate a corrective intervention effect
+Falco & Summers,2019,"Controlled intervention study, single school",Preliminary intervention evidence,CDMSE; STEM self-efficacy; gender barriers,Small localized sample
+Cardoso et al.,2022,Quasi-experimental group intervention with follow-up,"Intervention evidence, moderate",Life Design; vocational identity; adaptability,"Follow-up informs persistence, not dose"
+da Silva et al.,2023,"Controlled intervention, small sample, 3-month follow-up","Intervention evidence, preliminary",Career Construction; adaptation processes,Small sample; proximal outcomes
+Fris et al.,2025,Randomized controlled trial,Direct causal evidence for proximal outcomes,Career coaching; decision stress; CDMSE,Short follow-up; medical students
+Wetstone & Rice,2023,Intervention study - full design verification pending,Do not use inferentially pending verification,Career adaptability,"Verify comparator, subscales, sample and follow-up"
+Wang & Liu,2025,Program evaluation - full design verification pending,Do not use inferentially pending verification,High-school career adaptability,Recent paper; verify full text
+"Babarovic, Devic & Burusic",2019,Cross-sectional psychometric/application study,Empirical application of theory,RIASEC; STEM interests,Not a foundational source for Holland theory
+Baglama & Uzunboylu,2017,Correlational study,Empirical application of theory,SCCT constructs,Not a foundational source for SCCT
+Holland,1997,Theoretical monograph,Foundational theory,RIASEC/person-environment congruence,Use for model definition
+"Lent, Brown & Hackett",1994,Theoretical article,Foundational theory,Social Cognitive Career Theory,Use for model definition
+Savickas,2005,Theoretical chapter,Foundational theory,Career Construction Theory,Use for model definition
+Savickas et al.,2010,Theoretical position paper,Foundational/integrative theory,Life Design,Use for paradigm definition
+Pordelan et al.,2020,Online intervention study,Intervention evidence,Digital career intervention; CDMSE,"Effect belongs to structured intervention, not digital medium alone"
+"Pordelan, Hosseinian & Baei Lashaki",2021,Digital storytelling intervention,Intervention evidence,Life Design; digital narrative,Distinguish from generative AI
+Daryanto et al.,2025,Technology-supported simulation study,Adjacent evidence,Interview practice; reflective learning,Not direct evidence on career decision quality
+De Carlo,2025,Pilot exploratory study,Feasibility evidence,Generative AI; Career Story Interview,No comparator; small sample
+Dragoni & Margottini,2025,Conceptual/prototype report,Design and feasibility evidence,CounselorBot; tutorial support,Not an effectiveness trial
+Guleria & Sood,2022,Technical modeling study,Infrastructure evidence,Explainable classifiers,Not counseling-effectiveness evidence
+Tavakoli et al.,2022,Technical recommender-system study,Infrastructure evidence,Labor-market recommender,Not dialogic guidance intervention
+Andrews & Hooley,2019,Qualitative/organizational study,Comparative organizational evidence,Careers leaders,Closer to Italian orientator/coordinator than tutor
+Kuijpers & Meijers,2017,Teacher professional-development effect study,Intervention evidence for career dialogue,Teacher training; dialogue,Not direct evaluation of Italian tutor role
+Andreassen et al.,2019,Comparative professional-education study,Comparative context,Nordic guidance professionals,Specialists not equivalent to Italian teacher roles
+Rice & Hooley,2024,Delphi expert-consensus study,Consensus evidence,Teacher involvement and specialist roles,"Normative consensus, not outcome trial"
+Parmigiani et al.,2025,Italian qualitative/mixed implementation study,Direct implementation evidence,Tutor/orientator/student perceptions,Regional sample; no causal outcomes
+Stanzione et al.,2025,Observational study,Associational implementation evidence,PCTO quality; tutor support; dropout intentions,No causal effect on actual dropout
+La Rocca and collaborators,2015-2024,"Programmatic Italian research line: conceptual, design-based and empirical studies",Antecedent and plausibility evidence,E-Portfolio; reflection; self-assessment; life project,Not yet national impact evaluation of Piattaforma Unica

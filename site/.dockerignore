@@ -1,9 +1,0 @@
-node_modules
-out
-.next
-.wrangler
-.sites-runtime
-dist
-Dockerfile
-docker-compose.yml
-.vinext

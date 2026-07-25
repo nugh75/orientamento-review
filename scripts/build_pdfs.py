@@ -64,6 +64,13 @@ INTL_SUBJECT = (
     "Revisione sistematica PRISMA 2020 dell'evidenza internazionale 2000–2026: "
     "46 studi primari (4 RCT, 38 controllati) su Life Design, career construction e autoefficacia decisionale"
 )
+QUERY_MD = DOCS / "query-complete-4-ricerche.md"
+QUERY_NAME = "Query_Complete_4_Ricerche.pdf"
+QUERY_TITLE = "Query complete delle 4 ricerche — Osservatorio Linee guida per l'orientamento"
+QUERY_SUBJECT = (
+    "Raccolta completa di tutte le query delle 4 ricerche dell'Osservatorio: "
+    "103+ operazioni tra Ricerca Internazionale, Empirica Italiana, Mappa Editoriale e Revisione Tematica"
+)
 
 # (file sorgente in docs/, nome canonico in site/public/, titolo, soggetto)
 SOURCES = {
@@ -239,6 +246,19 @@ TEMATICA_COVER_HTML = f"""
 </div>
 """
 
+QUERY_COVER_HTML = f"""
+<div class="cover">
+  <div class="kicker">Documento tecnico · Registro delle ricerche</div>
+  <h1>Query complete<br/>delle 4 ricerche</h1>
+  <div class="subtitle">Raccolta integrale di tutte le query eseguite nelle quattro ricerche
+  dell'Osservatorio: Internazionale, Empirica Italiana, Mappa Editoriale, Revisione Tematica</div>
+  <div class="meta">Periodo di osservazione: 2000–2026 &nbsp;|&nbsp; Aggiornato al {TODAY}</div>
+  <div class="status-label">Stato del progetto</div>
+  <div class="status">103+ operazioni documentate · 4 ricerche · OpenAlex, ERIC, Semantic Scholar,
+  Crossref, CORE, Google Books · citation chasing · letteratura grigia</div>
+</div>
+"""
+
 
 def render_report(md_path: Path, cover_html: str, header: str) -> bytes:
     md_text = md_path.read_text(encoding="utf-8")
@@ -320,6 +340,9 @@ def main() -> int:
     tematica_pdf = render_report(
         TEMATICA_MD, TEMATICA_COVER_HTML, f"{header_base} · Revisione sistematica tematica"
     )
+    query_pdf = render_report(
+        QUERY_MD, QUERY_COVER_HTML, f"{header_base} · Query 4 ricerche"
+    )
 
     build_master(summary_pdf, rev_pdf, mappa_pdf, PUBLIC / MASTER_NAME)
     (DOCS / MASTER_NAME).write_bytes((PUBLIC / MASTER_NAME).read_bytes())
@@ -328,6 +351,7 @@ def main() -> int:
     write_generated(mappa_pdf, MAPPA_NAME, MAPPA_TITLE, MAPPA_SUBJECT)
     write_generated(intl_pdf, INTL_NAME, INTL_TITLE, INTL_SUBJECT)
     write_generated(tematica_pdf, TEMATICA_NAME, TEMATICA_TITLE, TEMATICA_SUBJECT)
+    write_generated(query_pdf, QUERY_NAME, QUERY_TITLE, QUERY_SUBJECT)
 
     for src, canonical, title, subject in SOURCES.values():
         write_with_metadata(src, canonical, title, subject)
@@ -340,7 +364,7 @@ def main() -> int:
             removed.append(name)
 
     print(f"{'File':62} {'Pagine':>6} {'KB':>7}")
-    for name in [MASTER_NAME, INTL_NAME, REV_NAME, MAPPA_NAME, TEMATICA_NAME] + [c for _, c, *_ in SOURCES.values()]:
+    for name in [MASTER_NAME, INTL_NAME, REV_NAME, MAPPA_NAME, TEMATICA_NAME, QUERY_NAME] + [c for _, c, *_ in SOURCES.values()]:
         path = PUBLIC / name
         pages = len(PdfReader(str(path)).pages)
         print(f"{name:62} {pages:>6} {path.stat().st_size // 1024:>7}")
