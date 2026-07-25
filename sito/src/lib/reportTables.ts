@@ -1,5 +1,3 @@
-import reportHtml from "../data/report.html?raw";
-
 export interface ReportTable {
   heading: string;
   headers: string;
@@ -7,13 +5,14 @@ export interface ReportTable {
   search: string;
 }
 
-let cache: ReportTable[] | null = null;
+let cacheKey: string | null = null;
+let cacheValue: ReportTable[] = [];
 
 /** Estrae le tabelle del rapporto con l'intestazione che le precede. */
-export function reportTables(): ReportTable[] {
-  if (cache) return cache;
+export function reportTables(reportHtml: string): ReportTable[] {
+  if (cacheKey === reportHtml) return cacheValue;
   const doc = new DOMParser().parseFromString(reportHtml, "text/html");
-  cache = [...doc.querySelectorAll("table.report-table")].map((table, i) => {
+  cacheValue = [...doc.querySelectorAll("table.report-table")].map((table, i) => {
     let el = table.closest(".table-scroll")?.previousElementSibling ?? null;
     while (el && !/^H[1-3]$/.test(el.tagName)) el = el.previousElementSibling;
     const heading = el?.textContent?.trim() || `Tabella ${i + 1}`;
@@ -31,5 +30,6 @@ export function reportTables(): ReportTable[] {
       search: `${heading} ${headers} ${table.textContent ?? ""}`.toLowerCase(),
     };
   });
-  return cache;
+  cacheKey = reportHtml;
+  return cacheValue;
 }

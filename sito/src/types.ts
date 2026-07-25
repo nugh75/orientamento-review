@@ -33,6 +33,7 @@ export interface Meta {
   bibliographyCount: number;
   queryCount: number;
   studyCount: number;
+  reportTableCount: number;
 }
 
 export interface SiteData {

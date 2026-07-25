@@ -53,7 +53,7 @@ export default function App() {
         <button className="brand" onClick={() => go("home")} aria-label="Home">
           <img className="brand-mark" src="favicon.svg" alt="" />
           <span>
-            Osservatorio sull’orientamento
+            Review sistematica sull’orientamento
             <small>D.M. 328/2022</small>
           </span>
         </button>
@@ -95,13 +95,39 @@ export default function App() {
       </main>
 
       <footer>
-        <p>
-          <strong>Osservatorio sull’orientamento</strong>
-          {D.meta.subtitle}
-        </p>
-        <p>
-          Edizione integrata del {D.meta.edition} · rapporto {D.meta.version}
-        </p>
+        <div className="footer-grid">
+          <div>
+            <h4>Review sistematica sull’orientamento</h4>
+            <p>
+              {D.meta.subtitle} della letteratura internazionale, con approfondimento sulla
+              riforma PNRR e sulle comunità scientifiche italiane.
+            </p>
+          </div>
+          <div>
+            <h4>Edizione</h4>
+            <p>
+              Edizione integrata del {D.meta.edition}
+              <br />
+              Rapporto {D.meta.version}
+            </p>
+          </div>
+          <div>
+            <h4>Risorse</h4>
+            <a href="downloads/review_orientamento_DM328_v39.pdf" download>
+              Rapporto integrale (PDF)
+            </a>
+            <a href="downloads/dati_ricerca_query_esiti_classificazioni.md" download>
+              Registro integrale di ricerca
+            </a>
+            <a href="data/studi_validati_449.csv" download>
+              Dataset degli studi (CSV)
+            </a>
+          </div>
+        </div>
+        <div className="footer-colophon">
+          Mappa sistematica delle evidenze · D.M. 328/2022 — i dati sono riprodotti senza
+          trasformazioni dal pacchetto di ricerca.
+        </div>
       </footer>
     </>
   );

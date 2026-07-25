@@ -1,6 +1,6 @@
 # orientamento-review
 
-Osservatorio sull’orientamento — D.M. 328/2022.
+Review sistematica sull’orientamento — D.M. 328/2022.
 
 Il repository contiene un solo progetto: [`sito/`](sito/), l’applicazione React
 che pubblica la mappa sistematica delle evidenze sull’orientamento.

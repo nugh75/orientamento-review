@@ -1,13 +1,13 @@
 const FILES = [
   {
-    href: "downloads/review_orientamento_DM328_v37.pdf",
+    href: "downloads/review_orientamento_DM328_v39.pdf",
     kind: "Rapporto · PDF",
     title: "Rapporto completo",
-    text: "Versione impaginata, 64 pagine.",
+    text: "Edizione aggiornata con bibliografia e nota metodologica.",
     primary: true,
   },
   {
-    href: "downloads/review_orientamento_DM328_v37.docx",
+    href: "downloads/review_orientamento_DM328_v39.docx",
     kind: "Rapporto · DOCX",
     title: "Documento modificabile",
     text: "Versione Word del rapporto.",

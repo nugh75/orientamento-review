@@ -5,4 +5,23 @@ services:
     network_mode: bridge
     ports:
       - "127.0.0.1:8130:80"
+    # I dati stanno sul disco, non dentro l'immagine: così il rapporto salvato
+    # dall'editor è servito subito, senza ricostruire il sito.
+    volumes:
+      - ./public/data:/usr/share/nginx/html/data:ro
+    restart: unless-stopped
+
+  report-writer:
+    build: ./deploy/report-writer
+    container_name: orientamento-report-writer
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8131:8131"
+    volumes:
+      - ./public/data:/data
+    environment:
+      REPORT_FILE: /data/report.html
+      # Gruppi ai4auth abilitati alla modifica, gestiti dalla console.
+      EDITOR_GROUPS: admins
+    user: "1000:1000"
     restart: unless-stopped

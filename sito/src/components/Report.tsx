@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import reportHtml from "../data/report.html?raw";
 import { D } from "../data";
+import { setReport, useReport } from "../lib/reportSource";
+import { EditorToolbar } from "./ReportEditor";
+
+const SAVE_URL = new URL("api/report", document.baseURI).href;
+const WHOAMI_URL = new URL("api/report/whoami", document.baseURI).href;
+const LOGIN_URL = `https://auth.ai4educ.org/login?rd=${encodeURIComponent(location.href)}`;
 
 function escapeRegex(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -11,12 +16,30 @@ export function Report() {
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<number | null>(null);
   const [activeId, setActiveId] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [status, setStatus] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false);
+  const [canEdit, setCanEdit] = useState(false);
+  const { html, error } = useReport();
 
-  // Il rapporto è un blocco HTML preservato: lo montiamo una volta sola.
+  // Il pulsante compare solo a chi ai4auth riconosce e abilita. Per tutti gli
+  // altri la risposta è 401 o 403 e la barra non viene disegnata affatto.
+  useEffect(() => {
+    let alive = true;
+    fetch(WHOAMI_URL, { credentials: "include" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((me: { canEdit?: boolean } | null) => alive && setCanEdit(Boolean(me?.canEdit)))
+      .catch(() => alive && setCanEdit(false));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Il rapporto è un blocco HTML preservato: lo montiamo quando arriva.
   useEffect(() => {
     const root = contentRef.current;
-    if (!root) return;
-    root.innerHTML = reportHtml;
+    if (!root || html === null) return;
+    root.innerHTML = html;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -31,12 +54,12 @@ export function Report() {
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [html]);
 
   // Evidenziazione dei risultati di ricerca nel testo del rapporto.
   useEffect(() => {
     const root = contentRef.current;
-    if (!root) return;
+    if (!root || html === null) return;
     for (const mark of [...root.querySelectorAll("mark.search-hit")]) {
       const parent = mark.parentNode;
       if (!parent) continue;
@@ -83,12 +106,67 @@ export function Report() {
       behavior: "smooth",
       block: "center",
     });
-  }, [query]);
+  }, [query, html]);
 
   const goTo = (id: string) => {
     contentRef.current
       ?.querySelector(`#${CSS.escape(id)}`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const startEditing = () => {
+    setQuery("");
+    setStatus("");
+    setNeedsLogin(false);
+    setEditing(true);
+  };
+
+  const cancelEditing = () => {
+    const root = contentRef.current;
+    if (root && html !== null) root.innerHTML = html;
+    setStatus("Modifiche annullate.");
+    setEditing(false);
+  };
+
+  const save = async () => {
+    const root = contentRef.current;
+    if (!root) return;
+    // Le evidenziazioni di ricerca sono decorazioni: non devono finire nel file.
+    const clone = root.cloneNode(true) as HTMLElement;
+    for (const mark of [...clone.querySelectorAll("mark.search-hit")]) {
+      mark.replaceWith(...mark.childNodes);
+    }
+    const next = clone.innerHTML;
+
+    setStatus("Salvataggio…");
+    try {
+      const res = await fetch(SAVE_URL, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+        body: next,
+      });
+      if (res.status === 401) {
+        setStatus("Sessione scaduta: le modifiche sono ancora qui, accedi e risalva.");
+        setNeedsLogin(true);
+        return;
+      }
+      if (res.status === 403) {
+        setStatus("Il tuo gruppo non è abilitato alla modifica del rapporto.");
+        return;
+      }
+      // Solo il servizio di scrittura risponde 204: qualsiasi altro esito, anche
+      // un 200, significa che la richiesta non è arrivata a destinazione.
+      if (res.status !== 204) {
+        setStatus(`Salvataggio non riuscito (HTTP ${res.status}).`);
+        return;
+      }
+      setReport(next);
+      setStatus("Salvato.");
+      setEditing(false);
+    } catch (err) {
+      setStatus(`Salvataggio non riuscito: ${err}`);
+    }
   };
 
   return (
@@ -101,6 +179,7 @@ export function Report() {
               placeholder="Cerca nel rapporto…"
               aria-label="Cerca nel rapporto"
               value={query}
+              disabled={editing}
               onChange={(e) => setQuery(e.target.value)}
             />
             <span>{hits === null ? "" : `${hits} occorrenze`}</span>
@@ -121,7 +200,79 @@ export function Report() {
             ))}
           </nav>
         </aside>
-        <article className="report-content" ref={contentRef} />
+
+        <div className="report-main">
+          {canEdit && (
+            <div className="report-editbar">
+              {editing ? (
+                <>
+                  <EditorToolbar />
+                  <div className="editbar-actions">
+                    <button type="button" className="btn-primary btn-small" onClick={save}>
+                      Salva
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary btn-small"
+                      onClick={cancelEditing}
+                    >
+                      Annulla
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="editbar-actions">
+                  <button
+                    type="button"
+                    className="btn-secondary btn-small editbar-icon"
+                    onClick={startEditing}
+                    disabled={html === null}
+                    title="Modifica il rapporto"
+                    aria-label="Modifica il rapporto"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                  </button>
+                </div>
+              )}
+              {status && (
+                <p className="editbar-status">
+                  {status}
+                  {needsLogin && (
+                    <>
+                      {" "}
+                      <a className="editbar-login" href={LOGIN_URL}>
+                        Accedi
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
+          )}
+
+          {error && <p className="report-error">Rapporto non caricato — {error}</p>}
+          {html === null && !error && <p className="report-loading">Caricamento del rapporto…</p>}
+
+          <article
+            className={`report-content${editing ? " editing" : ""}`}
+            ref={contentRef}
+            contentEditable={editing}
+            suppressContentEditableWarning
+          />
+        </div>
       </div>
     </section>
   );

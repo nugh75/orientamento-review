@@ -146,7 +146,7 @@ export function displayValue(field: string, value: Cell): string {
   const raw = String(value ?? "");
   if (field === "Metodo") return methodDisplay(raw);
   if (field === "Categorie Tematiche") return themeDisplay(raw);
-  if (field === "Rel") return RELEVANCE_LABELS[raw] || raw;
+  if (field === "Rel" || field === "Pertinenza") return RELEVANCE_LABELS[raw] || raw;
   if (field === "Motore") return ENGINE_LABELS[raw.toLowerCase()] || raw;
   if (field === "Livello Copertura Scientifica") return COVERAGE_LABELS[raw] || raw;
   return raw;

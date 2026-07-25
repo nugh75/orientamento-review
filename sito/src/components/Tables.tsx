@@ -3,6 +3,7 @@ import { D } from "../data";
 import { Pagination } from "./Pagination";
 import { Linkify } from "./Linkify";
 import { reportTables } from "../lib/reportTables";
+import { useReport } from "../lib/reportSource";
 import { columnLabel, displayValue, downloadCSV, fieldLabel, fmt } from "../lib/labels";
 import type { Row } from "../types";
 
@@ -73,7 +74,7 @@ const CONFIGS: TableConfig[] = [
   },
   {
     key: "manualIntegrations",
-    tab: "5 integrazioni verificate",
+    tab: "Integrazioni verificate",
     data: D.manualIntegrations,
     columns: keys(D.manualIntegrations),
     filters: ["Anno", "Stato nel corpus"],
@@ -184,7 +185,8 @@ export function Tables() {
     setPage(1);
   };
 
-  const catalog = useMemo(() => reportTables(), []);
+  const { html: reportHtml } = useReport();
+  const catalog = useMemo(() => (reportHtml ? reportTables(reportHtml) : []), [reportHtml]);
   const catalogShown = catalog.filter(
     (t) => !tableQuery.trim() || t.search.includes(tableQuery.trim().toLowerCase()),
   );
@@ -197,7 +199,7 @@ export function Tables() {
           <h2>Tabelle del rapporto</h2>
           <p>
             Dataset interattivi con filtri, ordinamento ed esportazione CSV, più le{" "}
-            {catalog.length} tabelle riprodotte dal documento.
+            {D.meta.reportTableCount} tabelle riprodotte dal documento.
           </p>
         </div>
 
