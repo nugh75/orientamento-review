@@ -1,23 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FIGURES } from "../data";
 import type { Figure } from "../types";
+import { ImageLightbox } from "./ImageLightbox";
 
 export function Figures() {
   const [category, setCategory] = useState("");
   const [open, setOpen] = useState<Figure | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
 
   const shown = FIGURES.figures.filter((f) => !category || f.category === category);
 
@@ -61,31 +49,7 @@ export function Figures() {
         </div>
       </section>
 
-      {open && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={open.title}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(null);
-          }}
-        >
-          <button
-            className="lightbox-close"
-            aria-label="Chiudi immagine"
-            onClick={() => setOpen(null)}
-          >
-            ×
-          </button>
-          <div className="lightbox-inner">
-            <img src={open.src} alt={open.title} />
-            <span>{open.eyebrow}</span>
-            <h2>{open.title}</h2>
-            <p>{open.caption}</p>
-          </div>
-        </div>
-      )}
+      <ImageLightbox figure={open} onClose={() => setOpen(null)} />
     </>
   );
 }

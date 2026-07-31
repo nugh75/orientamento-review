@@ -1,0 +1,62 @@
+=== RISULTATI DELLE RICERCHE ===
+
+Pipeline dei dati per gruppo: <grezzo>.csv  ->  .checked.csv (screening pertinenza 1-5)  ->  .checked.categorized.csv (metodi+temi). I .categories.json definiscono lo schema di categorie di ciascun gruppo. Gruppi: osservatorio (3922), autori_italiani (250), dm_orientamento, orientamento, sample. results_tutte_le_ricerche_complete = unione.
+
+CONTENUTO:
+
+- results_queries_autori_italiani.checked.categorized.categories_2026-07-23.json
+    creato: 2026-07-23 11:05
+
+- results_queries_autori_italiani.checked.categorized_2026-07-23.csv
+    creato: 2026-07-23 11:05
+
+- results_queries_autori_italiani.checked_2026-07-23.csv
+    creato: 2026-07-23 11:02
+
+- results_queries_autori_italiani_2026-07-23.csv
+    creato: 2026-07-23 11:02
+
+- results_queries_dm_orientamento.checked.categorized.categories_2026-07-23.json
+    creato: 2026-07-23 14:41
+
+- results_queries_dm_orientamento.checked.categorized_2026-07-23.csv
+    creato: 2026-07-23 14:41
+
+- results_queries_dm_orientamento.checked_2026-07-23.csv
+    creato: 2026-07-23 14:40
+
+- results_queries_dm_orientamento_2026-07-23.csv
+    creato: 2026-07-23 14:09
+
+- results_queries_orientamento.checked.categorized.categories_2026-07-23.json
+    creato: 2026-07-23 14:23
+
+- results_queries_orientamento.checked.categorized_2026-07-23.csv
+    creato: 2026-07-23 14:23
+
+- results_queries_orientamento.checked_2026-07-23.csv
+    creato: 2026-07-23 14:23
+
+- results_queries_orientamento_2026-07-23.csv
+    creato: 2026-07-23 11:09
+
+- results_queries_osservatorio.checked.categorized.categories_2026-07-23.json
+    creato: 2026-07-23 10:50
+
+- results_queries_osservatorio.checked.categorized_2026-07-23.csv
+    creato: 2026-07-23 16:12
+
+- results_queries_osservatorio.checked_2026-07-23.csv
+    creato: 2026-07-23 14:47
+
+- results_queries_osservatorio_2026-07-23.csv
+    creato: 2026-07-23 11:00
+
+- results_sample.checked.categorized.categories_2026-07-23.json
+    creato: 2026-07-23 10:51
+
+- results_sample.checked.categorized_2026-07-23.csv
+    creato: 2026-07-23 10:51
+
+- results_tutte_le_ricerche_complete_2026-07-23.csv
+    creato: 2026-07-23 14:11

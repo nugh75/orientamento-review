@@ -1,0 +1,25 @@
+=== ANALISI E SINTESI ===
+
+Prodotti intermedi che alimentano la REVISIONE_COMPLETA: 449 studi validati, 10 cluster tematici, sintesi narrativa.
+
+CONTENUTO:
+
+- _artifact_body_2026-07-23.md
+    creato: 2026-07-23 17:52
+    Corpo dell'artifact estratto in Markdown (base per REVISIONE_COMPLETA).
+
+- master_validated_2026-07-23.json
+    creato: 2026-07-23 17:38
+    Set unificato dei 449 studi validati (pertinenza >=3) da tutti i dataset + DOAJ, con citazione APA precalcolata.
+
+- narrative_2026-07-23.json
+    creato: 2026-07-23 17:41
+    Le 10 sintesi narrative tematiche generate da DeepSeek, ancorate agli abstract.
+
+- narrative_block_2026-07-23.html
+    creato: 2026-07-23 17:45
+    Le sintesi narrative in HTML (blocco inserito nell'artifact).
+
+- themes_2026-07-23.json
+    creato: 2026-07-23 17:39
+    377 studi forti (>=4) raggruppati nei 10 filoni tematici della sintesi narrativa.

@@ -1,0 +1,16 @@
+{
+  "methodology": [
+    {
+      "code": "M1",
+      "label": "revisao-narrativa",
+      "description": "Revisão de literatura com análise teórica e conceitual"
+    }
+  ],
+  "topics": [
+    {
+      "code": "T1",
+      "label": "aprendizagem-ao-longo-da-vida",
+      "description": "Conceitos e abordagens sobre aprendizagem contínua"
+    }
+  ]
+}

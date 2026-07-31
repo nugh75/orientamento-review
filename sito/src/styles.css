@@ -116,16 +116,6 @@ summary:focus-visible {
   height: 30px;
   flex: 0 0 auto;
 }
-.brand small {
-  display: block;
-  margin-top: 3px;
-  color: var(--gold-light);
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
 .topbar nav {
   display: flex;
   flex-wrap: wrap;
@@ -1148,24 +1138,6 @@ summary:focus-visible {
 .download-grid > a.report-download .download-cta {
   color: var(--gold-light);
 }
-.window-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-  padding: 14px 20px;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-left: 3px solid var(--gold);
-  border-radius: 6px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--ink);
-}
-.window-note strong {
-  color: var(--navy);
-}
 code {
   padding: 2px 6px;
   border-radius: 4px;
@@ -1285,6 +1257,21 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 6px;
 }
+.report-content:not(.editing) img.report-figure {
+  cursor: zoom-in;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+.report-content:not(.editing) img.report-figure:hover,
+.report-content:not(.editing) img.report-figure:focus-visible {
+  border-color: var(--slate);
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
+  outline: 3px solid rgba(35, 133, 130, 0.2);
+  outline-offset: 3px;
+  transform: translateY(-1px);
+}
 .report-content .table-scroll {
   overflow-x: auto;
   margin: 22px 0;
@@ -1297,6 +1284,30 @@ code {
   border-collapse: collapse;
   font-size: 14px;
   text-align: left;
+}
+.report-content caption {
+  padding: 14px 16px;
+  caption-side: top;
+  background: var(--pale);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--slate);
+  text-align: left;
+  line-height: 1.45;
+}
+.report-content caption strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--navy);
+  font: 600 16px var(--font-serif);
+}
+.report-content caption span {
+  display: block;
+  font-size: 12px;
+}
+.report-content caption a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .report-content thead th {
   padding: 12px 16px;
@@ -1499,13 +1510,10 @@ footer {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .brand small {
-    display: none;
-  }
 }
 
 /* --- EDITOR DEL RAPPORTO --- */
-/* Visibile solo con ?edit=1; il permesso di salvare lo decide ai4auth. */
+/* La barra compare solo a chi ai4auth abilita: vedi /api/report/whoami. */
 .report-editbar {
   position: sticky;
   top: 76px;

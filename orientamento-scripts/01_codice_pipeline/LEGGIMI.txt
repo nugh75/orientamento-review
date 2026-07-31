@@ -1,0 +1,80 @@
+=== CODICE PIPELINE ===
+
+Script della pipeline. NOMI CANONICI (non datati): rinominarli romperebbe import ed esecuzione di run.sh e degli script di analisi.
+
+DUE GRUPPI:
+  A) Pipeline originale di raccolta (download -> screening Ollama -> categorizzazione).
+  B) Script di analisi finale (build_*), che ricostruiscono la revisione a partire
+     dai dati gia raccolti. Usano DOAJ + DeepSeek al posto di SBN/Ollama (non disponibili)
+     e leggono/scrivono nelle cartelle 03..06. Chiave DeepSeek letta da ../.env (API_Key_DEEPSEECK).
+
+CATENA DI ANALISI (gruppo B), nell'ordine:
+  1. build_doaj_societa.py       -> 04_ricerca_societa_pedagogiche/ (harvest DOAJ + screening DeepSeek -> 64 contributi)
+  2. build_master_validated.py   -> 05_analisi_e_sintesi/master_validated.json (449 studi validati + APA)
+  3. build_narrative_synthesis.py-> 05_analisi_e_sintesi/narrative.json (10 sintesi tematiche DeepSeek)
+  4. build_revisione_completa.py -> 06_report_finali/SINTESI_NARRATIVA_E_BIBLIOGRAFIA.pdf (pandoc+xelatex)
+
+Gli script di analisi trovano automaticamente sia i file canonici (nome.json) sia gli
+snapshot datati (nome_2026-07-23.json). Verificato: build_master_validated rigenera 449
+riferimenti identici allo snapshot.
+
+NOTA: il rapporto esteso 06_report_finali/REVISIONE_INTEGRATA_DM328_*.(md|pdf) contiene
+sezioni analitiche redatte a mano (evidence map, flusso efficacia internazionale, matrice
+13 aree) NON generate dai dataset; solo l'Appendice dei 449 riferimenti proviene da
+master_validated.json.
+
+CONTENUTO:
+
+- build_doaj_societa.py
+    Gruppo B. Harvest DOAJ delle riviste delle societa pedagogiche + filtro + screening/categorizzazione DeepSeek.
+
+- build_master_validated.py
+    Gruppo B. Assembla i 449 studi validati (corpus + DOAJ), deduplica e precalcola le citazioni APA.
+
+- build_narrative_synthesis.py
+    Gruppo B. Raggruppa gli studi forti in 10 temi e genera la sintesi narrativa con DeepSeek.
+
+- build_revisione_completa.py
+    Gruppo B. Assembla sintesi narrativa + bibliografia APA e rende il PDF (pandoc+xelatex).
+
+CONTENUTO (pipeline originale):
+
+- build_expanded_report.py
+    creato: 2026-07-23 16:56
+    Variante estesa del report integrato.
+
+- build_perfect_report.py
+    creato: 2026-07-23 16:36
+    Costruisce il REPORT_BIBLIOGRAFICO_INTEGRATO (statistiche + bibliografia).
+
+- categorize.py
+    creato: 2026-07-23 10:50
+    Categorizzazione tematica/metodologica via LLM secondo schema a priori. Produce i file .checked.categorized.csv e il .categories.json.
+
+- check_articles.py
+    creato: 2026-07-23 10:50
+    Screening di pertinenza via LLM (Ollama): assegna a ogni articolo un punteggio 1-5 e una motivazione. Produce i file .checked.csv.
+
+- download_articles.py
+    creato: 2026-07-23 10:50
+    Motore di ricerca: legge un CSV di query, interroga OpenAlex/Crossref/ERIC/SBN, risolve i PDF open access e li scarica.
+
+- ollama_utils.py
+    creato: 2026-07-23 10:50
+    Utility per selezionare/interrogare i modelli Ollama.
+
+- report.py
+    creato: 2026-07-23 10:50
+    Genera i report Markdown per singolo gruppo di ricerca a partire dai CSV.
+
+- requirements.txt
+    creato: 2026-07-23 10:51
+    Dipendenze Python.
+
+- run.sh
+    creato: 2026-07-23 10:50
+    Menu interattivo che orchestra la pipeline (download -> check -> categorize). NB: cerca i results_*.csv nella PROPRIA cartella.
+
+- scholar_author.py
+    creato: 2026-07-23 10:50
+    Utility per ricerche per autore.

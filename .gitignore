@@ -9,3 +9,10 @@ uploads/
 .grok/
 out/
 scripts/build/
+
+# Edizioni del rapporto rigenerate da scripts/build-downloads.sh: circa 6 MB
+# a build, una per ogni giorno in cui il rapporto viene modificato. In
+# repository restano solo le edizioni pubblicate a mano (v37, v39).
+sito/public/downloads/review_orientamento_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.docx
+sito/public/downloads/review_orientamento_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pdf
+sito/public/downloads/ultima-edizione.json

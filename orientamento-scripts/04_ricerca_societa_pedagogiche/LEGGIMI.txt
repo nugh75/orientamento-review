@@ -1,0 +1,25 @@
+=== RICERCA SOCIETA PEDAGOGICHE (DOAJ + DeepSeek) ===
+
+Flusso alternativo costruito quando SBN e Ollama non erano disponibili: harvest DOAJ -> filtro -> screening/categorizzazione DeepSeek. Raggiunge Form@re, Formazione&Insegnamento (SIREF), JECPS (SIPED/Roma Tre), Excellence&Innovation (SIRD), M@GM@, IUL Research.
+
+CONTENUTO:
+
+- contributi_societa_pedagogiche_2026-07-23.csv
+    creato: 2026-07-23 17:33
+    Tabella finale dei 64 contributi (anno, relevance, metodo, topic, titolo, autori, rivista, DOI).
+
+- doaj_filtered_2026-07-23.json
+    creato: 2026-07-23 17:31
+    81 candidati filtrati (riviste italiane + match d'autore, orientamento-rilevanti).
+
+- doaj_harvest_2026-07-23.csv
+    creato: 2026-07-23 17:30
+    1.472 record grezzi raccolti da DOAJ (temi + autori) per raggiungere le riviste delle societa pedagogiche.
+
+- doaj_relevant_2026-07-23.json
+    creato: 2026-07-23 17:32
+    64 contributi pertinenti (>=3) delle societa pedagogiche.
+
+- doaj_screened_2026-07-23.json
+    creato: 2026-07-23 17:32
+    Gli 81 candidati con punteggio pertinenza + metodo + tema assegnati da DeepSeek.

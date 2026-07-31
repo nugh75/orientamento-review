@@ -44,7 +44,7 @@ export function Dashboard() {
     }));
   const coverage = countBy(
     D.coverage,
-    "Livello Copertura Scientifica",
+    "Livello (0-3)",
     (v) => COVERAGE_LABELS[String(v)] || String(v),
   ).sort((a, b) => b.value - a.value);
   const journals = D.journals
@@ -162,7 +162,7 @@ export function Dashboard() {
           </div>
           <ChartCanvas
             height={360}
-            label="Livello di copertura scientifica delle aree normative"
+            label="Aree normative per livello ordinale di copertura nella review"
             draw={drawCoverage}
           />
         </article>

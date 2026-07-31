@@ -1,0 +1,49 @@
+=== REPORT FINALI ===
+
+Documenti consegnabili. Il principale e REVISIONE_COMPLETA.pdf (revisione sistematica intera + sintesi narrativa + bibliografia APA dei 449 studi).
+
+CONTENUTO:
+
+- REPORT_BIBLIOGRAFICO_INTEGRATO_2026-07-23.md
+    creato: 2026-07-23 16:26
+    Report bibliografico integrato con analisi statistica globale (Markdown).
+
+- REPORT_BIBLIOGRAFICO_INTEGRATO_2026-07-23.pdf
+    creato: 2026-07-23 16:30
+    Idem, PDF.
+
+- REVISIONE_COMPLETA_2026-07-23.md
+    creato: 2026-07-23 17:52
+    REVISIONE SISTEMATICA COMPLETA (PRISMA): razionale->conclusioni + sintesi narrativa + bibliografia APA (Markdown).
+
+- REVISIONE_COMPLETA_2026-07-23.pdf
+    creato: 2026-07-23 17:52
+    REVISIONE SISTEMATICA COMPLETA, PDF (documento principale).
+
+- SINTESI_NARRATIVA_E_BIBLIOGRAFIA_2026-07-23.md
+    creato: 2026-07-23 17:42
+    Versione ridotta: solo sintesi narrativa + bibliografia APA (Markdown).
+
+- SINTESI_NARRATIVA_E_BIBLIOGRAFIA_2026-07-23.pdf
+    creato: 2026-07-23 17:42
+    Versione ridotta, PDF.
+
+- report_generale_orientamento_completo_2026-07-23.md
+    creato: 2026-07-23 14:11
+    Report generale completo.
+
+- report_results_queries_autori_italiani_2026-07-23.md
+    creato: 2026-07-23 11:05
+    Report del gruppo Autori Italiani.
+
+- report_results_queries_osservatorio_2026-07-23.md
+    creato: 2026-07-23 16:20
+    Report del gruppo Osservatorio.
+
+- report_results_sample_2026-07-23.md
+    creato: 2026-07-23 10:52
+    Report del campione di prova.
+
+- test_2026-07-23.pdf
+    creato: 2026-07-23 16:30
+    PDF di prova (render di test; contenuto non identificato).

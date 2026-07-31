@@ -1,5 +1,6 @@
 import { D, FIGURES } from "../data";
 import { fmt } from "../lib/labels";
+import { useEdizione } from "../lib/edizione";
 import type { ViewName } from "../types";
 
 // Stadi del funnel di selezione: dai record grezzi all’evidenza analizzata.
@@ -51,7 +52,7 @@ const KPIS = [
   {
     value: fmt.format(D.bibliography.length),
     label: "Riferimenti collegati",
-    note: "Fonti e integrazioni verificate",
+    note: "Riferimenti del dataset e integrazioni manuali",
   },
 ];
 
@@ -81,6 +82,7 @@ const PATHS: { view: ViewName; title: string; text: string }[] = [
 ];
 
 export function Home({ go }: { go: (view: ViewName) => void }) {
+  const edizione = useEdizione();
   const areas = D.evidenceAreas
     .map((a) => ({
       label: String(a["Area"] ?? ""),
@@ -95,7 +97,7 @@ export function Home({ go }: { go: (view: ViewName) => void }) {
         <div>
           <p className="eyebrow eyebrow--on-dark">Mappa sistematica delle evidenze</p>
           <h1>
-            Che cosa sappiamo sull’<em>orientamento</em>, con la forza dei dati.
+            Che cosa dice la letteratura sull’<em>orientamento</em>.
           </h1>
           <p className="hero-lead">
             {fmt.format(D.meta.studyCount)} studi validati, {metric("Analisi approfondita", 94)}{" "}
@@ -107,13 +109,11 @@ export function Home({ go }: { go: (view: ViewName) => void }) {
             <button className="btn-primary" onClick={() => go("report")}>
               Apri il rapporto <span aria-hidden="true">→</span>
             </button>
-            <a
-              className="btn-ghost"
-              href="downloads/review_orientamento_DM328_v39.pdf"
-              download
-            >
-              Scarica il PDF
-            </a>
+            {edizione && (
+              <a className="btn-ghost" href={`downloads/${edizione.pdf}`} download>
+                Scarica il PDF
+              </a>
+            )}
           </div>
         </div>
 
@@ -134,7 +134,7 @@ export function Home({ go }: { go: (view: ViewName) => void }) {
             </div>
           ))}
           <p className="funnel-cap">
-            Dal rumore bibliografico all’evidenza · edizione del {D.meta.edition}
+            Dai record identificati al corpus analizzato · edizione del {D.meta.edition}
           </p>
         </div>
       </section>
@@ -156,8 +156,9 @@ export function Home({ go }: { go: (view: ViewName) => void }) {
           <p className="eyebrow">Approfondimento internazionale</p>
           <h2>Aree di esito</h2>
           <p>
-            Numero di studi associati a ciascuna area; le categorie possono sovrapporsi. La
-            direzione è positiva nel breve periodo, con prevalenza di misure autoriferite.
+            Numero di studi associati a ciascuna area; le categorie possono sovrapporsi. Gli
+            esiti riportati sono in prevalenza autoriferiti e rilevati a breve termine: una
+            lettura aggregata della direzione degli effetti non sarebbe sostenibile.
           </p>
         </div>
         <div className="areas">
@@ -183,8 +184,8 @@ export function Home({ go }: { go: (view: ViewName) => void }) {
       <section className="pull">
         <blockquote>
           <p>
-            <strong>Conclusione centrale.</strong> I dispositivi della riforma sono coerenti con
-            un patrimonio scientifico consolidato, ma non dispongono ancora di una valutazione
+            <strong>Dalla sintesi.</strong> I dispositivi della riforma trovano riscontri nella
+            letteratura sull’orientamento formativo, ma non dispongono ancora di una valutazione
             nazionale e longitudinale degli esiti.
           </p>
           <cite>Sintesi esecutiva · Rapporto {D.meta.version}</cite>

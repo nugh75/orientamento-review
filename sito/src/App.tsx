@@ -7,6 +7,7 @@ import { Tables } from "./components/Tables";
 import { Bibliography } from "./components/Bibliography";
 import { Downloads } from "./components/Downloads";
 import { D } from "./data";
+import { useEdizione } from "./lib/edizione";
 import type { ViewName } from "./types";
 
 const NAV: { view: ViewName; label: string }[] = [
@@ -29,6 +30,7 @@ function readHash(): ViewName {
 export default function App() {
   const [view, setView] = useState<ViewName>(readHash);
   const [menuOpen, setMenuOpen] = useState(false);
+  const edizione = useEdizione();
 
   useEffect(() => {
     const onHash = () => setView(readHash());
@@ -52,10 +54,7 @@ export default function App() {
       <header className="topbar">
         <button className="brand" onClick={() => go("home")} aria-label="Home">
           <img className="brand-mark" src="favicon.svg" alt="" />
-          <span>
-            Review sistematica sull’orientamento
-            <small>D.M. 328/2022</small>
-          </span>
+          <span>Review sistematica sull’orientamento</span>
         </button>
 
         <nav aria-label="Sezioni del sito">
@@ -113,9 +112,11 @@ export default function App() {
           </div>
           <div>
             <h4>Risorse</h4>
-            <a href="downloads/review_orientamento_DM328_v39.pdf" download>
-              Rapporto integrale (PDF)
-            </a>
+            {edizione && (
+              <a href={`downloads/${edizione.pdf}`} download>
+                Rapporto integrale (PDF)
+              </a>
+            )}
             <a href="downloads/dati_ricerca_query_esiti_classificazioni.md" download>
               Registro integrale di ricerca
             </a>
@@ -125,8 +126,8 @@ export default function App() {
           </div>
         </div>
         <div className="footer-colophon">
-          Mappa sistematica delle evidenze · D.M. 328/2022 — i dati sono riprodotti senza
-          trasformazioni dal pacchetto di ricerca.
+          Mappa sistematica delle evidenze · D.M. 328/2022 — i dataset sono riprodotti dal
+          pacchetto di ricerca senza rielaborazioni.
         </div>
       </footer>
     </>

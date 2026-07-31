@@ -1,0 +1,17 @@
+=== DOCUMENTAZIONE ===
+
+Guide e riferimenti d'uso del progetto.
+
+CONTENUTO:
+
+- GUIDA_TEST_2026-07-23.md
+    creato: 2026-07-23 10:51
+    Guida ai test.
+
+- README_2026-07-23.md
+    creato: 2026-07-23 10:50
+    Guida originale allo script di download (colonne CSV, motori, parametri, quote).
+
+- comandi_2026-07-23.md
+    creato: 2026-07-23 10:50
+    Raccolta di comandi utili.

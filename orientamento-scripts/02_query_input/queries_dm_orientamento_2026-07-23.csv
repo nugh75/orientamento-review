@@ -1,0 +1,8 @@
+engine,query,max_results,oa_only,year_from,year_to,params
+crossref,"Massimo Margottini",25,false,2005,2026,"{}"
+openalex,"Massimo Margottini",25,false,2005,2026,"{}"
+crossref,"Linee guida orientamento DM 328 2022",20,false,2020,2026,"{}"
+openalex,"Linee guida per l'orientamento DM 328",20,false,2020,2026,"{}"
+openalex,"orientamento attivo scuola università PNRR DM 934",20,false,2020,2026,"{}"
+crossref,"docente tutor e docente orientatore PNRR",20,false,2020,2026,"{}"
+crossref,"CounselorBot supporto tutoriale orientamento",15,false,2020,2026,"{}"

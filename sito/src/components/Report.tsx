@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { D } from "../data";
+import { D, FIGURES } from "../data";
 import { setReport, useReport } from "../lib/reportSource";
+import type { Figure } from "../types";
+import { ImageLightbox } from "./ImageLightbox";
 import { EditorToolbar } from "./ReportEditor";
 
 const SAVE_URL = new URL("api/report", document.baseURI).href;
@@ -9,6 +11,37 @@ const LOGIN_URL = `https://auth.ai4educ.org/login?rd=${encodeURIComponent(locati
 
 function escapeRegex(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function prepareReportFigures(root: HTMLElement) {
+  for (const image of root.querySelectorAll<HTMLImageElement>("img.report-figure")) {
+    const label = image.alt || "Figura del rapporto";
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label", `Apri a schermo intero: ${label}`);
+  }
+}
+
+function figureFromTarget(target: EventTarget | null): Figure | null {
+  if (!(target instanceof Element)) return null;
+  const image = target.closest<HTMLImageElement>("img.report-figure");
+  if (!image) return null;
+
+  const src = image.getAttribute("src") || image.src;
+  const pathname = new URL(src, document.baseURI).pathname;
+  const match = FIGURES.figures.find(
+    (figure) => new URL(figure.src, document.baseURI).pathname === pathname,
+  );
+
+  return (
+    match ?? {
+      src,
+      title: image.alt || "Figura del rapporto",
+      caption: "",
+      category: "",
+      eyebrow: "Figura del rapporto",
+    }
+  );
 }
 
 export function Report() {
@@ -20,6 +53,7 @@ export function Report() {
   const [status, setStatus] = useState("");
   const [needsLogin, setNeedsLogin] = useState(false);
   const [canEdit, setCanEdit] = useState(false);
+  const [openFigure, setOpenFigure] = useState<Figure | null>(null);
   const { html, error } = useReport();
 
   // Il pulsante compare solo a chi ai4auth riconosce e abilita. Per tutti gli
@@ -40,6 +74,7 @@ export function Report() {
     const root = contentRef.current;
     if (!root || html === null) return;
     root.innerHTML = html;
+    prepareReportFigures(root);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -123,7 +158,10 @@ export function Report() {
 
   const cancelEditing = () => {
     const root = contentRef.current;
-    if (root && html !== null) root.innerHTML = html;
+    if (root && html !== null) {
+      root.innerHTML = html;
+      prepareReportFigures(root);
+    }
     setStatus("Modifiche annullate.");
     setEditing(false);
   };
@@ -170,8 +208,9 @@ export function Report() {
   };
 
   return (
-    <section className="section">
-      <div className="toc-layout">
+    <>
+      <section className="section">
+        <div className="toc-layout">
         <aside className="report-sidebar" aria-label="Indice del rapporto">
           <div className="sidebar-search">
             <input
@@ -266,14 +305,28 @@ export function Report() {
           {error && <p className="report-error">Rapporto non caricato — {error}</p>}
           {html === null && !error && <p className="report-loading">Caricamento del rapporto…</p>}
 
-          <article
-            className={`report-content${editing ? " editing" : ""}`}
-            ref={contentRef}
-            contentEditable={editing}
-            suppressContentEditableWarning
-          />
+            <article
+              className={`report-content${editing ? " editing" : ""}`}
+              ref={contentRef}
+              contentEditable={editing}
+              suppressContentEditableWarning
+              onClick={(event) => {
+                if (editing) return;
+                const figure = figureFromTarget(event.target);
+                if (figure) setOpenFigure(figure);
+              }}
+              onKeyDown={(event) => {
+                if (editing || (event.key !== "Enter" && event.key !== " ")) return;
+                const figure = figureFromTarget(event.target);
+                if (!figure) return;
+                event.preventDefault();
+                setOpenFigure(figure);
+              }}
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <ImageLightbox figure={openFigure} onClose={() => setOpenFigure(null)} />
+    </>
   );
 }

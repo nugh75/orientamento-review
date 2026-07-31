@@ -1,0 +1,106 @@
+{
+  "methodology": [
+    {
+      "code": "M1",
+      "label": "Qualitativo",
+      "description": "Interviste, focus group, osservazione"
+    },
+    {
+      "code": "M2",
+      "label": "Quantitativo",
+      "description": "Questionari, survey, analisi statistiche"
+    },
+    {
+      "code": "M3",
+      "label": "Mixed-methods",
+      "description": "Combinazione qualitativo e quantitativo"
+    },
+    {
+      "code": "M4",
+      "label": "Review",
+      "description": "Literature review, systematic review, meta-analisi"
+    },
+    {
+      "code": "M5",
+      "label": "Teorico-concettuale",
+      "description": "Articoli teorici, framework, modelli"
+    },
+    {
+      "code": "M6",
+      "label": "Case-study",
+      "description": "Studio di caso singolo o multiplo"
+    },
+    {
+      "code": "M7",
+      "label": "Sperimentale",
+      "description": "RCT, quasi-esperimenti, pre-post"
+    },
+    {
+      "code": "M8",
+      "label": "Analisi-documentale",
+      "description": "Analisi di policy, curricoli, documenti"
+    }
+  ],
+  "topics": [
+    {
+      "code": "T1",
+      "label": "Orientamento-scolastico",
+      "description": "Career guidance nella scuola secondaria"
+    },
+    {
+      "code": "T2",
+      "label": "Orientamento-universitario",
+      "description": "Scelta e transizione universitaria"
+    },
+    {
+      "code": "T3",
+      "label": "Competenze-trasversali",
+      "description": "Soft skills, 21st century skills"
+    },
+    {
+      "code": "T4",
+      "label": "Formazione-docenti",
+      "description": "Teacher training per orientamento"
+    },
+    {
+      "code": "T5",
+      "label": "Transizione-lavoro",
+      "description": "School-to-work, employability"
+    },
+    {
+      "code": "T6",
+      "label": "IA-orientamento",
+      "description": "AI, chatbot, recommender per orientamento"
+    },
+    {
+      "code": "T7",
+      "label": "Green-jobs",
+      "description": "Green skills, carriere sostenibili"
+    },
+    {
+      "code": "T8",
+      "label": "Dropout",
+      "description": "Prevenzione abbandono scolastico"
+    },
+    {
+      "code": "T9",
+      "label": "Inclusione",
+      "description": "BES, DSA, disabilità, equità"
+    },
+    {
+      "code": "T10",
+      "label": "Policy-normativa",
+      "description": "Riforme, linee guida, DM 328"
+    },
+    {
+      "code": "T11",
+      "label": "Career-assessment",
+      "description": "Strumenti di valutazione career-related"
+    },
+    {
+      "code": "T12",
+      "label": "Altro",
+      "description": "Non classificabile nelle categorie sopra"
+    }
+  ]
+}

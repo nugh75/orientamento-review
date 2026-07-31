@@ -99,12 +99,10 @@ const RELEVANCE_LABELS: Record<string, string> = {
 };
 
 export const COVERAGE_LABELS: Record<string, string> = {
-  ALTA: "Alta",
-  MEDIA: "Media",
-  "MEDIA-BASSA": "Medio-bassa",
-  BASSA: "Bassa",
-  INIZIALE: "Iniziale",
-  "BASSA / INIZIALE": "Bassa o iniziale",
+  "0": "0 — copertura insufficiente",
+  "1": "1 — evidenza adiacente o preliminare",
+  "2": "2 — attuazione parziale o prime evidenze",
+  "3": "3 — esiti diretti",
 };
 
 /** Espande una lista di codici separati da ";" nelle rispettive etichette leggibili. */
@@ -148,7 +146,7 @@ export function displayValue(field: string, value: Cell): string {
   if (field === "Categorie Tematiche") return themeDisplay(raw);
   if (field === "Rel" || field === "Pertinenza") return RELEVANCE_LABELS[raw] || raw;
   if (field === "Motore") return ENGINE_LABELS[raw.toLowerCase()] || raw;
-  if (field === "Livello Copertura Scientifica") return COVERAGE_LABELS[raw] || raw;
+  if (field === "Livello (0-3)") return COVERAGE_LABELS[raw] || raw;
   return raw;
 }
 

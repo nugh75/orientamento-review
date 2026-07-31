@@ -1,0 +1,96 @@
+{
+  "methodology": [
+    {
+      "code": "M1",
+      "label": "Review narrativa",
+      "description": "Analisi descrittiva e sintetica della letteratura esistente su un tema specifico."
+    },
+    {
+      "code": "M2",
+      "label": "Systematic review",
+      "description": "Revisione sistematica di studi selezionati secondo protocolli rigorosi (es. PRISMA)."
+    },
+    {
+      "code": "M3",
+      "label": "Studio qualitativo",
+      "description": "Indagine basata su interviste, osservazioni o analisi testuale per comprendere fenomeni complessi."
+    },
+    {
+      "code": "M4",
+      "label": "Azione di ricerca (Action research)",
+      "description": "Ricerca condotta all'interno del contesto educativo per sviluppare e valutare interventi pratici."
+    },
+    {
+      "code": "M5",
+      "label": "Analisi documentale/storica",
+      "description": "Studio di fonti storiche, documenti d'epoca o archivi per ricostruire processi passati."
+    },
+    {
+      "code": "M6",
+      "label": "Survey/questionario",
+      "description": "Raccolta dati quantitativi tramite questionari a studenti o docenti su conoscenze e atteggiamenti."
+    },
+    {
+      "code": "M7",
+      "label": "Analisi bibliografica",
+      "description": "Elaborazione di liste bibliografiche, recensioni di libri o analisi del contenuto editoriale."
+    },
+    {
+      "code": "M8",
+      "label": "Case study",
+      "description": "Esame approfondito di un caso specifico (es. una scuola, un progetto locale) per trarre implicazioni generali."
+    }
+  ],
+  "topics": [
+    {
+      "code": "T1",
+      "label": "IA nell'educazione e valutazione",
+      "description": "Uso di AI, ChatGPT e strumenti digitali per la valutazione, il feedback e l'apprendimento."
+    },
+    {
+      "code": "T2",
+      "label": "Competenze trasversali (Soft Skills)",
+      "description": "Focus su creatività, pensiero critico, comunicazione, collaborazione e competenze personali."
+    },
+    {
+      "code": "T3",
+      "label": "Orientamento scolastico e universitario",
+      "description": "Processi di scelta formativa, prevenzione del dropout, peer tutoring e supporto all'ingresso in università."
+    },
+    {
+      "code": "T4",
+      "label": "Alternanza Scuola-Lavoro (ASL)",
+      "description": "Esperienze di WBL, partnership scuola-impresa e public engagement nel contesto italiano."
+    },
+    {
+      "code": "T5",
+      "label": "Formazione docenti e tutoraggio",
+      "description": "Sviluppo professionale dei docenti, sfide della didattica a distanza (DAD) e competenze emotive."
+    },
+    {
+      "code": "T6",
+      "label": "Inclusione e disabilità",
+      "description": "Accessibilità, partecipazione al lavoro per persone con disabilità e educazione inclusiva."
+    },
+    {
+      "code": "T7",
+      "label": "Sostenibilità (SDGs) ed economia verde",
+      "description": "Obiettivi di sviluppo sostenibile, foreste, green jobs e cittadinanza globale."
+    },
+    {
+      "code": "T8",
+      "label": "Educazione interculturale e migrazioni",
+      "description": "Orientamento per studenti allofoni, narrazioni sulle migrazioni e dialogo tra culture."
+    },
+    {
+      "code": "T9",
+      "label": "Storia dell'educazione e diritti",
+      "description": "Analisi storica di movimenti femminili, accesso all'istruzione delle bambine e evoluzione dei sistemi scolastici."
+    },
+    {
+      "code": "T10",
+      "label": "Imprenditorialità educativa",
+      "description": "Promozione dell'imprenditoria tra studenti universitari e ingegneri per la crescita economica."
+    }
+  ]
+}

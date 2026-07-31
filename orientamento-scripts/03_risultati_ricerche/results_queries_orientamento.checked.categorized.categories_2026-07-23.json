@@ -1,0 +1,26 @@
+{
+  "methodology": [
+    {
+      "code": "M1",
+      "label": "Qualitativo-interviste",
+      "description": "Raccolta dati tramite interviste o focus group"
+    },
+    {
+      "code": "M2",
+      "label": "Mixed-methods",
+      "description": "Combinazione di metodi qualitativi e quantitativi"
+    }
+  ],
+  "topics": [
+    {
+      "code": "T1",
+      "label": "Attrattività-corsi-laurea",
+      "description": "Fattori che influenzano la scelta di un corso di laurea"
+    },
+    {
+      "code": "T2",
+      "label": "Sviluppo-professionale-docenti",
+      "description": "Formazione e sviluppo degli insegnanti"
+    }
+  ]
+}

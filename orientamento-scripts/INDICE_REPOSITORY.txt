@@ -1,0 +1,78 @@
+========================================================================
+  OSSERVATORIO ORIENTAMENTO SCOLASTICO E PROFESSIONALE
+  Repository di ricerca bibliografica e revisione sistematica
+  Riorganizzato il 2026-07-23
+========================================================================
+
+STRUTTURA DELLE CARTELLE
+------------------------
+
+00_documentazione/
+    Guide e riferimenti d'uso (README dello script di download, guida test,
+    comandi). Vedi LEGGIMI.txt.
+
+01_codice_pipeline/
+    Codice Python della pipeline: download -> screening AI -> categorizzazione
+    -> report. I nomi dei file NON hanno la data perche' sono CANONICI:
+    run.sh e gli import (es. ollama_utils) li chiamano per nome esatto.
+    Rinominarli romperebbe l'esecuzione. Date di creazione nel LEGGIMI.txt.
+
+02_query_input/
+    CSV con le query di ricerca date in input ai motori bibliografici
+    (OpenAlex, Crossref, ERIC, SBN).
+
+03_risultati_ricerche/
+    Dati per gruppo di ricerca, nelle tre fasi della pipeline:
+       <grezzo>.csv
+         -> .checked.csv              (screening pertinenza 1-5 via LLM)
+         -> .checked.categorized.csv  (metodi + temi)
+    I file .categories.json definiscono lo schema di categorie di ogni gruppo.
+    Gruppi: osservatorio (3922 record), autori_italiani (250),
+    dm_orientamento, orientamento, sample.
+    results_tutte_le_ricerche_complete = unione dei gruppi.
+
+04_ricerca_societa_pedagogiche/
+    Ricerca dedicata alle riviste delle societa pedagogiche italiane,
+    costruita quando SBN (dismesso) e Ollama (senza modelli) non erano
+    disponibili: harvest DOAJ -> filtro -> screening/categorizzazione con
+    DeepSeek. Esito: 64 contributi pertinenti (54 nuovi).
+
+05_analisi_e_sintesi/
+    Prodotti intermedi dell'analisi finale: set unificato dei 449 studi
+    validati, cluster tematici, sintesi narrativa generata da DeepSeek.
+
+06_report_finali/
+    Documenti consegnabili (Markdown + PDF).
+    >>> DOCUMENTO PRINCIPALE: REVISIONE_INTEGRATA_DM328_2026-07-23.pdf <<<
+        (revisione sistematica integrata / evidence map: evidenze internazionali,
+         flusso efficacia (46 studi), matrice di copertura delle 13 aree del D.M. 328/2022,
+         riviste e poli italiani, + Appendice D con i 449 riferimenti)
+    Altri: REVISIONE_COMPLETA (PRISMA + sintesi narrativa) e
+           SINTESI_NARRATIVA_E_BIBLIOGRAFIA (versione ridotta).
+
+CONVENZIONE SUI NOMI
+--------------------
+Tutti i file (tranne il codice in 01_) hanno un suffisso con la data di
+creazione, es.  nome_2026-07-23.csv . Per i risultati multi-fase la data
+segue i suffissi di pipeline, es.
+   results_queries_osservatorio.checked.categorized_2026-07-23.csv
+
+NOTA SUL RIUSO DELLA PIPELINE
+-----------------------------
+run.sh cerca i file results_*.csv nella propria cartella. Dopo la
+riorganizzazione i dati sono in 03_risultati_ricerche/ : per rieseguire lo
+screening o la categorizzazione, copiare i CSV accanto a run.sh oppure
+passare i percorsi espliciti agli script Python.
+
+CATENA DI PRODUZIONE (sintesi)
+------------------------------
+Raccolta:
+  02_query_input  --download_articles.py-->  03_risultati (.csv)
+     --check_articles.py-->  .checked.csv   --categorize.py-->  .categorized.csv
+Analisi finale (script build_* in 01_codice_pipeline, gruppo B):
+  build_doaj_societa.py        -> 04_ricerca_societa_pedagogiche
+  build_master_validated.py    -> 05_analisi (master_validated, 449 studi)
+  build_narrative_synthesis.py -> 05_analisi (themes, narrative)
+  build_revisione_completa.py  -> 06_report_finali (PDF)
+Gli script build_* usano DOAJ + DeepSeek (SBN dismesso, Ollama senza modelli) e
+trovano sia i file canonici sia gli snapshot datati. Chiave DeepSeek in ../.env.

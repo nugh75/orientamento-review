@@ -63,7 +63,7 @@ const CONFIGS: TableConfig[] = [
     tab: "Aree D.M. 328",
     data: D.coverage,
     columns: keys(D.coverage),
-    filters: ["Livello Copertura Scientifica"],
+    filters: ["Livello (0-3)", "Etichetta livello"],
   },
   {
     key: "journals",

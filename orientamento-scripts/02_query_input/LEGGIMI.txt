@@ -1,0 +1,25 @@
+=== QUERY DI INPUT ===
+
+CSV con le query passate ai motori bibliografici. Formato descritto nella documentazione (00_documentazione).
+
+CONTENUTO:
+
+- queries_autori_italiani_2026-07-23.csv
+    creato: 2026-07-23 10:50
+    Query per autori italiani e scuole (SBN sui nomi + ERIC tematiche).
+
+- queries_dm_orientamento_2026-07-23.csv
+    creato: 2026-07-23 14:09
+    Query su decreti ministeriali e riforma (DM 328/2022).
+
+- queries_orientamento_2026-07-23.csv
+    creato: 2026-07-23 10:50
+    Query brevi su orientamento scolastico.
+
+- queries_osservatorio_2026-07-23.csv
+    creato: 2026-07-23 10:50
+    78 query dell'osservatorio bibliografico generale (OpenAlex/Crossref).
+
+- queries_scuole_associazioni_2026-07-23.csv
+    creato: 2026-07-23 17:24
+    Query OpenAlex mirate su scuole/associazioni/SIO/riforma (create in questa sessione).

@@ -1,0 +1,6 @@
+engine,query,max_results,oa_only,year_from,year_to,params
+openalex,"orientamento scolastico Italia",5,true,2026,2026,"{""sort"": ""relevance_score:desc"", ""type"": ""article"", ""language"": ""it""}"
+openalex,"career guidance Italy secondary school",5,true,2026,2026,"{""sort"": ""cited_by_count:desc"", ""type"": ""article""}"
+semanticscholar,"career guidance Italy education",5,true,2026,2026,
+crossref,"orientamento universitario Italia",5,true,2026,2026,"{""type"": ""journal-article""}"
+openalex,"vocational guidance Italy students",5,true,2026,2026,"{""sort"": ""relevance_score:desc"", ""type"": ""article"", ""language"": ""en""}"

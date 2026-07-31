@@ -9,6 +9,9 @@ services:
     # dall'editor è servito subito, senza ricostruire il sito.
     volumes:
       - ./public/data:/usr/share/nginx/html/data:ro
+      # I download sono rigenerati dal rapporto: vanno serviti dal disco, non
+      # dall'immagine, altrimenti restano fermi alla versione del build.
+      - ./public/downloads:/usr/share/nginx/html/downloads:ro
     restart: unless-stopped
 
   report-writer:

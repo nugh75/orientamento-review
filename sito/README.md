@@ -69,6 +69,37 @@ stesso percorso e scrive direttamente il file, così l'editor è utilizzabile an
 Le modifiche salvate cambiano un file versionato: dopo una sessione di editing conviene
 rivedere il diff e fare commit.
 
+## Rapporto scaricabile
+
+DOCX e PDF sono rigenerati dal rapporto HTML, che dopo l'introduzione dell'editor è la fonte
+di verità del testo:
+
+```bash
+./scripts/build-downloads.sh          # versione da meta.version
+./scripts/build-downloads.sh v40      # versione esplicita
+```
+
+La catena è `pandoc` → DOCX con gli stili di un documento di riferimento → LibreOffice → PDF,
+la stessa che ha prodotto le edizioni precedenti. Richiede `pandoc` e `soffice` sull'host e
+impiega circa sei secondi.
+
+I file portano data e versione (`review_orientamento_2026-07-25_v39.pdf`) e non sono
+in repository: pesano circa 6 MB a edizione. Lo script scrive anche
+`public/downloads/ultima-edizione.json`, il manifest che il sito legge a runtime per costruire
+i collegamenti; se manca, i pulsanti di scarico del rapporto non vengono mostrati. **Dopo un
+clone pulito va quindi eseguito una volta**, prima di `docker compose up`.
+
+Per rigenerare a ogni modifica del rapporto, senza intervento manuale:
+
+```bash
+sudo ./deploy/enable-pdf-autobuild.sh          # --disable per rimuoverla
+```
+
+Installa un path unit systemd che sorveglia `public/data/report.html` e un service oneshot che
+lancia lo script, con dieci secondi di attesa per accorpare i salvataggi ravvicinati. Il
+container non contiene pandoc né LibreOffice: la rigenerazione avviene sull'host, e i download
+sono montati da disco perché il sito serva subito i file nuovi.
+
 ## Origine dei dati
 
 I dati provengono dal pacchetto `sito_review_orientamento_v45` e, a monte, da

@@ -1,0 +1,4 @@
+requests
+python-dotenv
+# opzionale, solo per scholar_author.py (Google Scholar):
+scholarly

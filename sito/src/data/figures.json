@@ -47,128 +47,128 @@
  ],
  "figures": [
   {
-   "src": "media/image1.png",
-   "title": "Orientamento come ecosistema",
-   "caption": "Mappa concettuale delle quattro dimensioni: modelli e teorie, orientamento scolastico, lavoro e rapporto, persone e reti.",
+   "src": "media/image1.png?v=20260725-2",
+   "title": "Architettura interpretativa della review",
+   "caption": "Quattro basi documentali sono interpretate distinguendo evidenza diretta, attuazione, trasferibilità e allineamento concettuale. Fonte: elaborazione degli autori sulla struttura della review.",
    "category": "ecosistema",
    "eyebrow": "Quadro introduttivo"
   },
   {
    "src": "media/image16.png",
    "title": "Architettura del rapporto: corpus e strategie di ricerca",
-   "caption": "Schema dei corpus, delle procedure di ricerca e dei livelli di analisi adottati nel rapporto.",
+   "caption": "Schema dei corpus, delle procedure di ricerca e dei livelli di analisi. Fonte: registri della review e Tabella 7; elaborazione degli autori.",
    "category": "metodo",
    "eyebrow": "Architettura"
   },
   {
    "src": "media/image17.png",
    "title": "Diagramma di flusso del corpus generale",
-   "caption": "Flusso di identificazione, deduplicazione, screening e inclusione, adattato dagli elementi PRISMA 2020 applicabili.",
+   "caption": "Flusso di identificazione, deduplicazione, screening e inclusione. Fonte: registro del corpus generale; adattamento degli autori dagli elementi PRISMA 2020 applicabili.",
    "category": "prisma",
    "eyebrow": "Figura 1"
   },
   {
    "src": "media/image3.png",
    "title": "Profilo metodologico ricavato dai metadati",
-   "caption": "Indicatori metodologici ricavati da titolo, riassunto e parole chiave, con controllo dei ricercatori.",
+   "caption": "Indicatori ricavati dai metadati dei 286 studi del corpus generale, con estrazione assistita e controllo indipendente di due ricercatori.",
    "category": "metodo",
    "eyebrow": "Figura 2"
   },
   {
    "src": "media/image18.png",
    "title": "Distribuzione tematica completa",
-   "caption": "Dieci categorie tematiche con conteggio documentato e codifica multietichetta.",
+   "caption": "Dieci categorie tematiche nel corpus generale (N=286). Fonte: registro del corpus generale; codifica multietichetta degli autori.",
    "category": "temi",
    "eyebrow": "Figura 3"
   },
   {
-   "src": "media/image19.png",
+   "src": "media/image19.png?v=20260725-3",
    "title": "Analisi di sensibilità dei temi principali",
-   "caption": "Confronto dei cinque temi principali alle soglie di pertinenza ≥2 e ≥4.",
+   "caption": "Confronto dei cinque temi alle soglie ≥2 (N=286) e ≥4 (N=118). Fonte: registro del corpus generale e dati_figure_aggregate.csv; categorie multietichetta.",
    "category": "temi",
    "eyebrow": "Figura 4"
   },
   {
    "src": "media/image13.png",
    "title": "Copertura e pertinenza dell’archivio supplementare",
-   "caption": "Copertura documentale e quota di pertinenza nell’archivio bibliografico integrato.",
+   "caption": "Fonte: archivio supplementare OpenAlex, ERIC, Crossref, SBN e Unpaywall (2.389 righe; 2.370 record unici; 394 con punteggio ≥3).",
    "category": "archivio",
    "eyebrow": "Figura S1"
   },
   {
    "src": "media/image14.png",
    "title": "Macrotemi dell’archivio supplementare",
-   "caption": "Distribuzione esclusiva dei 394 record pertinenti dell’archivio bibliografico per macrotema.",
+   "caption": "Distribuzione esclusiva dei 394 record pertinenti. Fonte: archivio supplementare OpenAlex, ERIC, Crossref, SBN e Unpaywall.",
    "category": "archivio",
    "eyebrow": "Figura S2"
   },
   {
    "src": "media/image6.png",
    "title": "Diagramma PRISMA del sotto-corpus internazionale",
-   "caption": "Processo di selezione dei programmi e interventi internazionali.",
+   "caption": "Processo di selezione dei programmi e interventi internazionali. Fonte: registro della ricerca internazionale separata; adattamento PRISMA 2020.",
    "category": "prisma",
    "eyebrow": "Figura 5"
   },
   {
    "src": "media/image7.png",
    "title": "Disegni di ricerca degli studi internazionali",
-   "caption": "Distribuzione dei disegni e giudizio narrativo sulla robustezza metodologica dei 46 studi internazionali.",
+   "caption": "Distribuzione dei disegni e giudizio narrativo sulla robustezza dei 46 studi internazionali. Fonte: codifica manuale, Appendice D.",
    "category": "internazionale",
    "eyebrow": "Figura 6"
   },
   {
    "src": "media/image8.png",
    "title": "Basi empiriche internazionali per area di esito",
-   "caption": "Ampiezza delle basi empiriche internazionali nelle sette aree di esito.",
+   "caption": "Ampiezza delle basi empiriche nelle sette aree di esito. Fonte: codifica manuale dei 46 studi internazionali, Appendice D.",
    "category": "internazionale",
    "eyebrow": "Figura 7"
   },
   {
    "src": "media/image9.png",
    "title": "Reperibilità ad accesso aperto",
-   "caption": "Stato di accesso del corpus primario e quota reperita in accesso aperto.",
+   "caption": "Stato di accesso dei 286 studi. Fonte: metadati e verifica di reperibilità nel registro del corpus generale.",
    "category": "accesso",
    "eyebrow": "Figura 8"
   },
   {
-   "src": "media/image10.png",
-   "title": "Produzione italiana nella mappa rapida",
-   "caption": "Andamento medio annuo della produzione italiana nella mappa rapida delle evidenze.",
+   "src": "media/image10.png?v=20260725-3",
+   "title": "Produzione italiana collegata alla riforma",
+   "caption": "Media annua nelle query selettive sui dispositivi della riforma. Fonte: esiti aggregati in dati_figure_aggregate.csv; il dato dipende dalle query.",
    "category": "italia",
    "eyebrow": "Figura 9"
   },
   {
    "src": "media/image15.png",
    "title": "Produzione italiana nell’archivio supplementare",
-   "caption": "Andamento annuale della produzione italiana nel sottoinsieme dell’archivio bibliografico.",
+   "caption": "Andamento annuale dei 358 record italiani. Fonte: archivio supplementare OpenAlex, ERIC, Crossref, SBN e Unpaywall; 2026 parziale.",
    "category": "italia",
    "eyebrow": "Figura S3"
   },
   {
    "src": "media/image11.png",
    "title": "Copertura delle tredici aree delle Linee guida",
-   "caption": "Copertura qualitativa delle tredici aree della riforma nella letteratura esaminata.",
+   "caption": "Fonte: copertura_DM328.csv e studi italiani dell’Appendice D; codifica ordinale degli autori (0–3).",
    "category": "riforma",
    "eyebrow": "Figura 10"
   },
   {
-   "src": "media/image12.png",
-   "title": "Poli tematici italiani",
-   "caption": "Mappa interpretativa dei principali poli tematici riconoscibili nel corpus italiano.",
-   "category": "italia",
+   "src": "media/image20.png",
+   "title": "Canale supplementare delle riviste",
+   "caption": "Distribuzione dei 64 contributi pertinenti. Fonte: rapporto aggregato dell’harvester DOAJ e dati_figure_aggregate.csv; record analitici non disponibili.",
+   "category": "riviste",
    "eyebrow": "Figura 11"
   },
   {
-   "src": "media/image20.png",
-   "title": "Canale supplementare delle riviste",
-   "caption": "Distribuzione dei 64 contributi pertinenti nel canale supplementare delle riviste.",
-   "category": "riviste",
+   "src": "media/image12.png",
+   "title": "Poli tematici italiani",
+   "caption": "Sintesi interpretativa degli autori della letteratura e dei gruppi citati nella sezione 8.3; mappa non bibliometrica né esaustiva.",
+   "category": "italia",
    "eyebrow": "Figura 12"
   },
   {
    "src": "media/image21.png",
    "title": "Presenza delle sedi istituzionali",
-   "caption": "Presenza delle sedi istituzionali negli archivi digitali recuperati; conteggi sensibili alle query.",
+   "caption": "Fonte: conteggi aggregati di repository e query istituzionali in dati_figure_aggregate.csv. Dipendono dalle query e non misurano produttività o qualità.",
    "category": "italia",
    "eyebrow": "Figura 13"
   }
