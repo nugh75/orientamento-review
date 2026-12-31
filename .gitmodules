@@ -1,4 +1,4 @@
 [submodule ".claude/skills/scrittura"]
 	path = .claude/skills/scrittura
-	url = https://github.com/nugh75/scrittura.git
+	url = https://github.com/nugh75/scrittura-skill.git
 	branch = main
